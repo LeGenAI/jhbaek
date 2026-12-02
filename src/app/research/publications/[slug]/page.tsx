@@ -8,12 +8,15 @@ import { paperStories } from '@/data/paper-stories';
 import { figuresByPaper } from '@/data/paper-figures';
 import { notFound } from 'next/navigation';
 import { ResearchDetail, DetailSection, DetailList } from '@/components/research-detail';
-import { publications, singletonPaper, singletonPaperPath, sudokuCitation, type PublicationLinkKey } from '@/data/publications';
+import { nearMdsPaper, publications, singletonPaper, singletonPaperPath, sudokuCitation, type PublicationLinkKey } from '@/data/publications';
 import { projectArtifacts } from '@/data/projects';
 
 const linkLabels: Record<PublicationLinkKey, string> = {
   doi: 'DOI',
   openReview: 'OpenReview',
+  arxiv: 'arXiv preprint',
+  plainLanguage: 'Gist.Science · AI-generated explanation',
+  proofs: 'Lean proofs and certificate',
   leanArchive: 'Lean proofs and Comparator verdicts (ZIP)',
   certificate: 'Lean certificate',
   specification: 'Comparator specification (v2)',
@@ -64,6 +67,13 @@ function IllustratedPaper({ slug }: { slug: string }) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === nearMdsPaper.slug) {
+    const path = `/research/publications/${slug}`;
+    return {
+      title: nearMdsPaper.title, description: nearMdsPaper.summary, alternates: { canonical: path },
+      openGraph: { type: 'article', title: nearMdsPaper.title, description: nearMdsPaper.summary, url: path, images: [figuresByPaper[slug]![1].image] },
+    };
+  }
   if (slug !== singletonPaper.slug) return {};
   const { title, summary: description, figure } = singletonPaper;
   const image = '/previews/ea-singleton-social.png';

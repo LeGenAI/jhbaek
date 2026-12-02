@@ -18,6 +18,9 @@ const statusStyles: Record<Publication['status'], string> = {
 
 const linkLabels: Record<PublicationLinkKey, string> = {
   openReview: 'OpenReview',
+  arxiv: 'arXiv preprint',
+  plainLanguage: 'Gist.Science · AI-generated explanation',
+  proofs: 'Lean proofs and certificate',
   leanArchive: 'Lean proofs and Comparator verdicts (ZIP)',
   googleScholar: 'Google Scholar',
   researchGate: 'ResearchGate',

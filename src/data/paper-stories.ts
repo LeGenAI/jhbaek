@@ -6,6 +6,28 @@ type StorySection = {
 };
 
 export const paperStories: Record<string, StorySection[] | undefined> = {
+  'near-mds-four-designs': [
+    {
+      heading: 'Pick four of the 33 positions',
+      text: 'Each position is a point on a projective line. Figure 1 shows how to label these points in small fields. Our first example uses a field with 32 elements, so the line has 33 points, including the point at infinity.',
+      figures: [1],
+    },
+    {
+      heading: 'Twelve ways to complete the same four points',
+      text: 'A minimum-weight codeword has six nonzero positions. Their locations form a block. Pick the four marked positions in Figure 2 and read across a row: the two dots complete one block. There are twelve rows in each panel. Choosing any other four points gives twelve completions again.',
+      figures: [2],
+    },
+    {
+      heading: 'Could one design be a relabeling of the other?',
+      text: 'The two designs have the same block size, four-point counts and symmetry group. Figure 3 compares a finer count that survives any relabeling. Its nonzero differences distinguish the examples at the three field sizes shown. Theorem 1.2 proves the distinction for every odd exponent in the family.',
+      figures: [3],
+    },
+    {
+      heading: 'Follow the assumptions into the Lean proofs',
+      text: 'Read Figure 4 toward the thick frames, which mark the main theorems. The existence proof covers infinitely many field sizes. The uniqueness proof uses a finite computation: its certificate rules out additional candidates in the stated range, and a separate program checks the witnesses.',
+      figures: [4],
+    },
+  ],
   'regulatory-rag-llm-understanding': [
     {
       heading: 'Does reserve duty count as an excused absence?',

@@ -3,7 +3,7 @@ import { figuresByPaper } from '@/data/paper-figures';
 import { academicProfiles } from '@/data/profiles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { publicationTopics, publications, singletonPaper, singletonPaperPath, solEvolveThesisUrl, sudokuCitation, type PublicationStatus } from '@/data/publications';
+import { nearMdsPaper, publicationTopics, publications, singletonPaper, singletonPaperPath, solEvolveThesisUrl, sudokuCitation, type PublicationStatus } from '@/data/publications';
 
 export const metadata: Metadata = {
   title: 'Research',
@@ -22,6 +22,18 @@ const selectedResearch = [
       { label: 'Proof map and results', href: singletonPaperPath },
       { label: 'Singleton bound preprint', href: singletonPaper.links.paper },
       { label: 'Lean proof archive', href: singletonPaper.links.artifact },
+    ],
+  },
+  {
+    id: nearMdsPaper.slug,
+    slug: nearMdsPaper.slug,
+    title: 'Near-MDS codes holding 4-designs',
+    credit: `${nearMdsPaper.authors} · ${nearMdsPaper.year} preprint`,
+    finding: 'We constructed a second family with the Tang–Ding design parameters. The two designs cover the same five-point sets, yet no relabeling takes one design to the other.',
+    links: [
+      { label: 'arXiv preprint', href: nearMdsPaper.links.arxiv },
+      { label: 'Lean proofs and certificate', href: nearMdsPaper.links.proofs },
+      { label: 'Gist.Science · AI-generated explanation', href: nearMdsPaper.links.plainLanguage },
     ],
   },
   {

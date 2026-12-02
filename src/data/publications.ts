@@ -2,7 +2,7 @@ export const solEvolveThesisUrl = 'https://dcollection.sogang.ac.kr/dcollection/
 
 export type PublicationStatus = 'Published' | 'Accepted' | 'Under Review' | 'Submitted' | 'In Preparation' | 'Unpublished manuscript' | 'Preprint';
 
-export type PublicationLinkKey = 'doi' | 'paper' | 'project' | 'code' | 'source' | 'googleScholar' | 'researchGate' | 'artifact' | 'slides' | 'data' | 'thesis' | 'certificate' | 'specification' | 'openReview' | 'leanArchive';
+export type PublicationLinkKey = 'doi' | 'paper' | 'project' | 'code' | 'source' | 'googleScholar' | 'researchGate' | 'artifact' | 'slides' | 'data' | 'thesis' | 'certificate' | 'specification' | 'openReview' | 'leanArchive' | 'arxiv' | 'plainLanguage' | 'proofs';
 
 export const publicationTopics = {
   'coding-theory': 'Coding theory and combinatorial constructions',
@@ -92,7 +92,38 @@ export const singletonPaper = {
 
 export const singletonPaperPath = `/research/publications/${singletonPaper.slug}`;
 
+export const nearMdsPaper = {
+  title: 'A second infinite family of near-MDS codes holding 4-designs',
+  slug: 'near-mds-four-designs',
+  authors: 'Jae-Hyun Baek, Jon-Lark Kim',
+  venue: 'arXiv:2611.39596',
+  year: '2026',
+  status: 'Preprint',
+  area: 'Coding theory · Combinatorial designs · Lean 4',
+  summary: 'Pick any four of 33 positions. In our smallest code, exactly twelve six-position blocks contain them. The earlier construction of Tang and Ding gives the same count for every choice of four, yet the two designs share no block.',
+  tldr: 'Two infinite families give the same four-point counts with entirely different sets of blocks.',
+  role: 'First author, with Jon-Lark Kim.',
+  problem: 'Can another infinite family of near-MDS codes produce the same design parameters as the Tang–Ding construction?',
+  keyIdea: 'Changing an exponent in the cyclic code changes which six positions can occur together in a minimum-weight codeword.',
+  methods: ['Evaluation of binary forms on the projective line', 'Incidence counts through four points', 'Lean 4 formalization and an independently checkable computational certificate'],
+  results: [
+    String.raw`For $q=2^h$ with odd $h\ge5$, the new cyclic code has parameters $[q+1,q-5,6]_q$. Each four positions lie in exactly $(q-8)/2$ distinct supports of minimum-weight codewords.`,
+    String.raw`For $5\le h\le100$, the dimension-six classification under the specified monomial action of $\mathrm{PGL}(2,q)$ gives two near-MDS twists for odd $h$ and none for even $h$. Extending this uniqueness bound beyond 100 is an open problem.`,
+  ],
+  verificationNote: 'Lean Comparator certified 59 statements. The formalization assumes five cited theorems and one computational certificate. The repository includes a separate checker for that certificate.',
+  statusNote: 'Submitted to arXiv on 29 November 2026 (v1).',
+  topic: 'coding-theory',
+  relatedProjects: [],
+  tags: ['Near-MDS codes', '4-designs', 'Lean 4'],
+  links: {
+    arxiv: 'https://arxiv.org/abs/2611.39596v1',
+    plainLanguage: 'https://gist.science/paper/2611.39596',
+    proofs: 'https://github.com/LeGenAI/nmds-four-designs/tree/48a367aa11e45825ef4a25ccb4d7f8613aa8025e',
+  },
+} satisfies Publication;
+
 export const publications: Publication[] = [
+  nearMdsPaper,
   singletonPaper,
   {
     title: 'An integer determinant approach to the length of Type II codes and the weights of shadows',

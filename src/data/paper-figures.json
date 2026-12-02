@@ -1,4 +1,42 @@
 {
+  "near-mds-four-designs": [
+    {
+      "title": "Points of the projective line",
+      "caption": "Rays in each top diagram correspond to single points in the row below.",
+      "alt": "Three finite-field examples show rays through the origin and the corresponding projective points.",
+      "image": "/figures/near-mds-four-designs/figure-1.png",
+      "width": 1157,
+      "height": 807,
+      "source": "https://arxiv.org/html/2611.39596v1#S2.F1"
+    },
+    {
+      "title": "Twelve blocks through four points",
+      "caption": "Squares mark the four fixed positions and dots mark the other two positions in each block. Compare which columns contain the paired dots.",
+      "alt": "Two incidence matrices with twelve rows and 33 columns compare the older and new designs.",
+      "image": "/figures/near-mds-four-designs/figure-2.png",
+      "width": 1158,
+      "height": 1024,
+      "source": "https://arxiv.org/html/2611.39596v1#S6.F2"
+    },
+    {
+      "title": "A count that distinguishes the designs",
+      "caption": "The plotted differences compare counts of configurations of triples. A change of point labels would preserve every count.",
+      "alt": "Differences above and below zero for field sizes 32, 128 and 512.",
+      "image": "/figures/near-mds-four-designs/figure-3.png",
+      "width": 1156,
+      "height": 563,
+      "source": "https://arxiv.org/html/2611.39596v1#S6.F3"
+    },
+    {
+      "title": "Dependencies of the formal proofs",
+      "caption": "An arrow leads to a result whose proof uses an earlier statement. Dashed boxes identify cited results and the computational input.",
+      "alt": "Dependency graph grouped by construction, comparison with Tang–Ding and uniqueness, with the main theorems in thick frames.",
+      "image": "/figures/near-mds-four-designs/figure-4.png",
+      "width": 1708,
+      "height": 772,
+      "source": "https://arxiv.org/html/2611.39596v1#S7.F4"
+    }
+  ],
   "solevolve-evolutionary-discovery": [
     {
       "title": "What goes back to the search?",

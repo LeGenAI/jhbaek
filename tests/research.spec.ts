@@ -235,6 +235,7 @@ const storyCounts = {
   'timegpt-gamcheon-water-level': 11,
   'hybrid-multimodal-genai-math-figures': 7,
   'regulatory-rag-llm-understanding': 6,
+  'near-mds-four-designs': 4,
 };
 
 for (const [slug, count] of Object.entries(storyCounts)) {
@@ -277,6 +278,7 @@ for (const [slug, count] of Object.entries(storyCounts)) {
 test('selected research titles open their own articles; external sources open another tab', async ({ page, context }) => {
   const selected = [
     ['singleton-bound', 'entanglement-assisted-quantum-singleton-bound'],
+    ['near-mds-four-designs', 'near-mds-four-designs'],
     ['eaqecc', 'eaqecc-evolutionary-discovery'],
     ['self-dual-codes', 'self-dual-codes-building-up'],
     ['solevolve', 'solevolve-evolutionary-discovery'],
