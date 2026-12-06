@@ -5,6 +5,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { nearMdsPaper, publicationTopics, publications, singletonPaper, singletonPaperPath, solEvolveThesisUrl, sudokuCitation, type PublicationStatus } from '@/data/publications';
 
+// Publication decisions should be visible on the next visit after a deployment.
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Research',
   description: 'Lean proofs for error-correcting codes, reproducible search experiments, and publications by Jae-Hyun Baek.',
@@ -142,7 +145,7 @@ export default function ResearchPage() {
                 <h4 id={`papers-${id}-${year}`} className="pt-3 text-lg font-semibold tabular-nums text-[#225441]">{year}</h4>
                 <ul aria-labelledby={`papers-${id}-${year}`} className="divide-y divide-[#c8d1c6]">
                   {items.filter((paper) => paper.year === year).map((paper) => (
-                    <li key={paper.slug} className="py-3">
+                    <li key={paper.slug} id={`publication-${paper.slug}`} className="scroll-mt-20 py-3">
                       <Link className="block py-1 text-base font-semibold leading-snug hover:text-[#225441] hover:underline" href={`/research/publications/${paper.slug}`}>{paper.title}</Link>
                       <p className="meta-text">{paper.venue} · {paper.status}</p>
                       <p className="mt-2 max-w-prose leading-relaxed">{paper.summary}</p>
