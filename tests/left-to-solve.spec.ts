@@ -24,8 +24,12 @@ test('shows the graph cards and refreshes the contributor rank on an open page',
   rank = 480;
   await page.clock.fastForward(rankRefreshMs + 1000);
   await expect(page.getByText('Rank #480 of 500', { exact: false })).toBeVisible();
-  await page.getByRole('link', { name: 'Explore the contributions' }).click();
+  await page.getByRole('link', { name: 'Read the four problems' }).click();
   const section = page.getByRole('region', { name: 'Left to Solve contributions' });
+  await expect(section.getByRole('article')).toHaveCount(4);
+  for (const pageNumber of [2, 6, 10, 15]) {
+    await expect(section.getByRole('link', { name: 'Proof notes, p. ' + pageNumber, exact: true })).toHaveAttribute('href', '/papers/left-to-solve/lts_results.pdf#page=' + pageNumber);
+  }
   await expect(section.getByRole('link', { name: /Collected results/ })).toHaveAttribute('target', '_blank');
   await expect(section.getByRole('link', { name: /permutation module/ })).toHaveAttribute('target', '_blank');
   await expect(section.getByRole('link', { name: /Reconstructing a graph/ })).toHaveAttribute('href', /pull\/198006$/);

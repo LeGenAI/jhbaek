@@ -62,7 +62,7 @@ export default function Home() {
             <div className="flex flex-wrap gap-x-5">
               <SiteLink href={graphProof} className="source-link">Read the graph proof ↗</SiteLink>
               <a href={resultsPdf} target="_blank" rel="noopener noreferrer" className="source-link">Collected results (PDF)</a>
-              <Link href="/research#left-to-solve" className="source-link">Explore the contributions</Link>
+              <Link href="/research#left-to-solve" className="source-link">Read the four problems</Link>
             </div>
             <ContributorStanding />
           </div>
