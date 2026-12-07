@@ -12,7 +12,7 @@ export function ContributorStanding() {
       if (!response.ok) throw new Error('Rank unavailable');
       return response.json();
     },
-    staleTime: 60000,
+    staleTime: rankRefreshMs,
     refetchInterval: rankRefreshMs,
     retry: 1,
   });
@@ -23,7 +23,7 @@ export function ContributorStanding() {
       <p><SiteLink href={leftToSolveProfile} className="font-semibold underline underline-offset-4">@LeGenAI on Left to Solve ↗</SiteLink></p>
       {data ? <>
         <p className="tabular-nums">{data.rank === null ? `Outside the top ${data.listed}` : `Rank #${data.rank} of ${data.listed}`} · {data.points.toLocaleString('en-US')} points · {data.proofs} Lean {data.proofs === 1 ? 'proof' : 'proofs'}</p>
-        <p className="text-xs text-[#4a6258]">{stale ? 'Last available' : 'Checked'} <time dateTime={data.checkedAt}>{checkedAt.toISOString().slice(0, 16).replace('T', ' ')} UTC</time> · Checks every 5 min</p>
+        <p className="text-xs text-[#4a6258]">{stale ? 'Last available' : 'Checked'} <time dateTime={data.checkedAt}>{checkedAt.toISOString().slice(0, 16).replace('T', ' ')} UTC</time> · Updated daily</p>
       </> : <p className="text-[#4a6258]">{isError ? 'Ranking unavailable. See the contributor profile above.' : 'Checking the leaderboard…'}</p>}
     </div>
   );

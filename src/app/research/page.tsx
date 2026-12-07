@@ -1,5 +1,5 @@
 import { ContributorStanding } from '@/components/contributor-rank';
-import { graphProof, moduleProof } from '@/data/left-to-solve';
+import { graphProof, moduleProof, resultsPdf } from '@/data/left-to-solve';
 import { SiteLink } from '@/components/site-link';
 import { figuresByPaper } from '@/data/paper-figures';
 import { academicProfiles } from '@/data/profiles';
@@ -130,6 +130,8 @@ export default function ResearchPage() {
           <li className="py-2"><SiteLink href={moduleProof} className={textLink}>A permutation module for GL(n, q) ↗</SiteLink>
             <p>The map keeps the top square block of a full-rank matrix when that block is invertible and sends the matrix to zero otherwise. Its kernel contains no nonzero invariant subspace under the general linear group.</p></li>
         </ul>
+        <a href={resultsPdf} target="_blank" rel="noopener noreferrer" className={textLink}>Collected results on the Left to Solve board (PDF, 24 pages)</a>
+        <p className="text-sm text-[#4a6258]">Research notes dated 7 December 2026. Four worked problems with their Lean statements, proof diagrams and submission status at the time of writing.</p>
         <ContributorStanding />
       </section>
       <section id="entropymalean" className="mt-10 max-w-2xl scroll-mt-24">

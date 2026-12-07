@@ -19,12 +19,14 @@ test('shows the graph cards and refreshes the contributor rank on an open page',
   }));
   await page.goto('/');
   await expect(page.getByText('Outside the top 500', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Collected results (PDF)' })).toHaveAttribute('href', '/papers/left-to-solve/lts_results.pdf');
   await expect(page.getByText('Card 3', { exact: true })).toBeVisible();
   rank = 480;
   await page.clock.fastForward(rankRefreshMs + 1000);
   await expect(page.getByText('Rank #480 of 500', { exact: false })).toBeVisible();
   await page.getByRole('link', { name: 'Explore the contributions' }).click();
   const section = page.getByRole('region', { name: 'Left to Solve contributions' });
+  await expect(section.getByRole('link', { name: /Collected results/ })).toHaveAttribute('target', '_blank');
   await expect(section.getByRole('link', { name: /permutation module/ })).toHaveAttribute('target', '_blank');
   await expect(section.getByRole('link', { name: /Reconstructing a graph/ })).toHaveAttribute('href', /pull\/198006$/);
   await expect(section.getByRole('link', { name: /@LeGenAI/ })).toHaveAttribute('href', 'https://lefttosolve.com/a/LeGenAI');
