@@ -1,3 +1,6 @@
+import { GraphCards } from '@/components/graph-cards';
+import { ContributorStanding } from '@/components/contributor-rank';
+import { graphProof } from '@/data/left-to-solve';
 import { SiteLink } from '@/components/site-link';
 import { Equation } from '@/components/math';
 import type { Metadata } from 'next';
@@ -52,6 +55,18 @@ export default function Home() {
           </section>
           <FigureViewer figure={proofDiagram} number={3} compact />
         </div>
+        <section aria-labelledby="left-to-solve" className="grid items-center gap-5 border-b border-[#c8d1c6] py-7 lg:grid-cols-[3fr_2fr] lg:gap-14 lg:py-10">
+          <div>
+            <h2 id="left-to-solve" className="section-title">Lean proofs on Left to Solve</h2>
+            <p className="page-intro">Can you identify a graph from three pictures, each missing one vertex? Bollobás proved that for almost every large graph, any three such cards suffice. I used Claude Code to formalize this result in Lean.</p>
+            <div className="flex flex-wrap gap-x-5">
+              <SiteLink href={graphProof} className="source-link">Read the graph proof ↗</SiteLink>
+              <Link href="/research#left-to-solve" className="source-link">Explore the contributions</Link>
+            </div>
+            <ContributorStanding />
+          </div>
+          <GraphCards />
+        </section>
         <section aria-labelledby="selected-work" className="pt-7 lg:pt-10">
           <div className="flex flex-wrap items-center justify-between gap-x-4">
             <h2 id="selected-work" className="font-serif text-3xl tracking-tight">Selected work</h2>

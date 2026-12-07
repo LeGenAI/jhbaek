@@ -1,3 +1,5 @@
+import { ContributorStanding } from '@/components/contributor-rank';
+import { graphProof, moduleProof } from '@/data/left-to-solve';
 import { SiteLink } from '@/components/site-link';
 import { figuresByPaper } from '@/data/paper-figures';
 import { academicProfiles } from '@/data/profiles';
@@ -100,6 +102,7 @@ export default function ResearchPage() {
       </h1>
       <nav aria-label="Research sections" className="mt-3 flex flex-wrap gap-x-5">
         <Link className={textLink} href="/research/projects/entropymath-entropymag-entropymalean">EntropyMaLean harness</Link>
+        <a className={textLink} href="#left-to-solve">Left to Solve contributions</a>
         <a className={textLink} href="#publications">Publications</a>
       </nav>
       <div className="mt-3 divide-y divide-[#c8d1c6] border-y border-[#c8d1c6]">
@@ -118,6 +121,17 @@ export default function ResearchPage() {
           </article>
         ))}
       </div>
+      <section id="left-to-solve" aria-labelledby="lts-heading" className="mt-10 max-w-3xl scroll-mt-24">
+        <h2 id="lts-heading" className="section-title">Left to Solve contributions</h2>
+        <p className="mt-3 leading-relaxed">Left to Solve checks submitted Lean proofs and credits their contributors. These two agent-assisted proofs passed the checker and were merged.</p>
+        <ul className="mt-3 divide-y divide-[#c8d1c6] border-y border-[#c8d1c6]">
+          <li className="py-2"><SiteLink href={graphProof} className={textLink}>Reconstructing a graph from three cards ↗</SiteLink>
+            <p>A Lean formalization of Bollobás’s theorem that almost every large graph is determined by any three of its vertex-deleted subgraphs.</p></li>
+          <li className="py-2"><SiteLink href={moduleProof} className={textLink}>A permutation module for GL(n, q) ↗</SiteLink>
+            <p>The map keeps the top square block of a full-rank matrix when that block is invertible and sends the matrix to zero otherwise. Its kernel contains no nonzero invariant subspace under the general linear group.</p></li>
+        </ul>
+        <ContributorStanding />
+      </section>
       <section id="entropymalean" className="mt-10 max-w-2xl scroll-mt-24">
         <h2 className="section-title">EntropyMaLean evaluation harness</h2>
         <p className="mt-3 leading-relaxed">I refined the harness to return Lean errors for another proof attempt and replay accepted proofs against the original goal. I set up experiments with two Nemotron models. EntropyMath reports benchmark scores separately.</p>
