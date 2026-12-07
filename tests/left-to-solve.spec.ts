@@ -36,3 +36,25 @@ test('shows the graph cards and refreshes the contributor rank on an open page',
   await expect(section.getByRole('link', { name: /@LeGenAI/ })).toHaveAttribute('href', 'https://lefttosolve.com/a/LeGenAI');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('each problem shows its original proof diagram and opens a zoomable view', async ({ page }) => {
+  await page.goto('/research#left-to-solve');
+  const problems = page.getByRole('region', { name: 'Left to Solve contributions' }).getByRole('article');
+  const names = ['graph-reconstruction', 'square-zero', 'permutation-module', 'cubic-extension'];
+  for (const [index, name] of names.entries()) {
+    const figure = problems.nth(index).getByRole('figure');
+    const image = figure.getByRole('img');
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute('src', '/figures/left-to-solve/' + name + '.svg');
+    await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await figure.getByRole('link', { name: 'Open full-size figure' }).click();
+    const viewer = page.getByRole('dialog');
+    await expect(viewer).toBeVisible();
+    await viewer.getByRole('button', { name: 'Zoom in' }).click();
+    await expect(viewer.getByLabel('Zoom level')).toHaveText('2×');
+    await viewer.getByRole('button', { name: 'Close' }).click();
+    await expect(viewer).toHaveCount(0);
+    await expect(page).toHaveURL(/\/research#left-to-solve$/);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
