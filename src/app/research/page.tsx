@@ -39,6 +39,7 @@ const selectedResearch = [
     links: [
       { label: 'arXiv preprint', href: nearMdsPaper.links.arxiv },
       { label: 'Lean proofs and certificate', href: nearMdsPaper.links.proofs },
+      { label: 'Paperlane · Lean build report', href: nearMdsPaper.links.paperlane },
       { label: 'Gist.Science · AI-generated explanation', href: nearMdsPaper.links.plainLanguage },
     ],
   },

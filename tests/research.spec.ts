@@ -291,7 +291,7 @@ test('selected research titles open their own articles; external sources open an
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.goBack();
   }
-  for (const label of ['EAQECC preprint', 'Lean certificate']) {
+  for (const label of ['EAQECC preprint', 'Lean certificate', 'Paperlane · Lean build report']) {
     const source = page.getByRole('link', { name: label, exact: true });
     const href = (await source.getAttribute('href'))!;
     await context.route(href, route => route.fulfill({ contentType: 'text/plain', body: 'External source' }));

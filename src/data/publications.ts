@@ -2,7 +2,7 @@ export const solEvolveThesisUrl = 'https://dcollection.sogang.ac.kr/dcollection/
 
 export type PublicationStatus = 'Published' | 'Accepted' | 'Under Review' | 'Submitted' | 'In Preparation' | 'Unpublished manuscript' | 'Preprint';
 
-export type PublicationLinkKey = 'doi' | 'paper' | 'project' | 'code' | 'source' | 'googleScholar' | 'researchGate' | 'artifact' | 'slides' | 'data' | 'thesis' | 'certificate' | 'specification' | 'openReview' | 'leanArchive' | 'arxiv' | 'plainLanguage' | 'proofs';
+export type PublicationLinkKey = 'doi' | 'paper' | 'project' | 'code' | 'source' | 'googleScholar' | 'researchGate' | 'artifact' | 'slides' | 'data' | 'thesis' | 'certificate' | 'specification' | 'openReview' | 'leanArchive' | 'arxiv' | 'plainLanguage' | 'proofs' | 'paperlane';
 
 export const publicationTopics = {
   'coding-theory': 'Coding theory and combinatorial constructions',
@@ -110,15 +110,16 @@ export const nearMdsPaper = {
     String.raw`For $q=2^h$ with odd $h\ge5$, the new cyclic code has parameters $[q+1,q-5,6]_q$. Each four positions lie in exactly $(q-8)/2$ distinct supports of minimum-weight codewords.`,
     String.raw`For $5\le h\le100$, the dimension-six classification under the specified monomial action of $\mathrm{PGL}(2,q)$ gives two near-MDS twists for odd $h$ and none for even $h$. Extending this uniqueness bound beyond 100 is an open problem.`,
   ],
-  verificationNote: 'Lean Comparator certified 59 statements. The formalization assumes five cited theorems and one computational certificate. The repository includes a separate checker for that certificate.',
+  verificationNote: 'Lean Comparator certified 59 statements. The formalization assumes five cited theorems and one computational certificate. The repository includes a separate checker for that certificate. On 8 December 2026, Paperlane built commit 1280bb307a5e on a clean machine and reported zero sorry warnings. Its build history also records a passing build for the proof archive linked here (48a367aa).',
   statusNote: 'Submitted to arXiv on 29 November 2026 (v1).',
   topic: 'coding-theory',
   relatedProjects: [],
   tags: ['Near-MDS codes', '4-designs', 'Lean 4'],
   links: {
     arxiv: 'https://arxiv.org/abs/2611.39596v1',
-    plainLanguage: 'https://gist.science/paper/2611.39596',
     proofs: 'https://github.com/LeGenAI/nmds-four-designs/tree/48a367aa11e45825ef4a25ccb4d7f8613aa8025e',
+    paperlane: 'https://pragyaangaur.dev/Paperlane/lean/LeGenAI/nmds-four-designs.html',
+    plainLanguage: 'https://gist.science/paper/2611.39596',
   },
 } satisfies Publication;
 

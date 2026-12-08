@@ -21,6 +21,7 @@ const linkLabels: Record<PublicationLinkKey, string> = {
   arxiv: 'arXiv preprint',
   plainLanguage: 'Gist.Science · AI-generated explanation',
   proofs: 'Lean proofs and certificate',
+  paperlane: 'Paperlane · Lean build report',
   leanArchive: 'Lean proofs and Comparator verdicts (ZIP)',
   googleScholar: 'Google Scholar',
   researchGate: 'ResearchGate',
