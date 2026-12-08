@@ -6,7 +6,7 @@ import { figuresByPaper } from '@/data/paper-figures';
 import { academicProfiles } from '@/data/profiles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { nearMdsPaper, publicationTopics, publications, singletonPaper, singletonPaperPath, solEvolveThesisUrl, sudokuCitation, type PublicationStatus } from '@/data/publications';
+import { symmetryPaperPath, nearMdsPaper, publicationTopics, publications, singletonPaper, singletonPaperPath, solEvolveThesisUrl, sudokuCitation, type PublicationStatus } from '@/data/publications';
 
 // Publication decisions should be visible on the next visit after a deployment.
 export const dynamic = 'force-dynamic';
@@ -50,7 +50,7 @@ const selectedResearch = [
     finding: 'We derived a family of quantum codes from finite constructions found by program search. Lean checks the algebraic certificate for Theorem 1. The family and entanglement lifting close 54 gaps in archived code tables.',
     links: [
       { label: 'Lean certificate', href: 'https://github.com/LeGenAI/llm_guided_EAQECC_search/blob/3e7b2e8d42487f1f117f0ab9b457c50701588068/formal/eaqecc/README.md' },
-      { label: 'EAQECC preprint', href: 'https://arxiv.org/abs/2610.41183v1' },
+      { label: 'EAQECC preprint', href: 'https://arxiv.org/abs/2610.41183v2' },
     ],
   },
   {
@@ -101,7 +101,8 @@ export default function ResearchPage() {
       <h1 className="page-title max-w-4xl">
         Selected Research in Formal Verification
       </h1>
-      <nav aria-label="Research sections" className="mt-3 flex flex-wrap gap-x-5">
+      <nav aria-label="Research sections" className="mt-3 grid grid-cols-2 gap-x-3 sm:flex sm:flex-wrap sm:gap-x-5">
+        <Link className={textLink} href={symmetryPaperPath}>Length-72 preprint</Link>
         <Link className={textLink} href="/research/projects/entropymath-entropymag-entropymalean">EntropyMaLean harness</Link>
         <a className={textLink} href="#left-to-solve">Left to Solve contributions</a>
         <a className={textLink} href="#publications">Publications</a>

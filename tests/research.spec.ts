@@ -14,7 +14,7 @@ test('CV entry exposes the papers, proofs and reviewer instructions', async ({ p
   await expect(page.getByRole('link', { name: 'Proof map and results' })).toBeInViewport({ ratio: 1 });
   const links = {
     'Lean certificate': 'https://github.com/LeGenAI/llm_guided_EAQECC_search/blob/3e7b2e8d42487f1f117f0ab9b457c50701588068/formal/eaqecc/README.md',
-    'EAQECC preprint': 'https://arxiv.org/abs/2610.41183v1',
+    'EAQECC preprint': 'https://arxiv.org/abs/2610.41183v2',
     'Comparator specification (v2)': 'https://github.com/LeGenAI/intersection-coding-theory-cohomology/blob/9c2c4a2ce24552dd57b69fbb5a7f0c071d120d5b/Formalization/Verification/Comparator/QaryRankBoxedNormalizationChallenge.lean',
     'Self-dual codes preprint': 'https://arxiv.org/abs/2604.08485v2',
     'Reviewer reproduction': 'https://github.com/LeGenAI/sol_evolve#reviewer-reproduction',
@@ -98,7 +98,7 @@ test('homepage lets readers inspect the EAQECC proof and reach its sources', asy
   const graph = page.getByRole('figure', { name: 'Theorem 1 · Proof dependencies' });
   await graph.getByRole('button', { name: /Dimension/ }).scrollIntoViewIfNeeded();
   await expect(graph.getByRole('button', { name: /Dimension/ })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole('link', { name: 'EAQECC paper' })).toHaveAttribute('href', 'https://arxiv.org/abs/2610.41183v1');
+  await expect(page.getByRole('link', { name: 'EAQECC paper' })).toHaveAttribute('href', 'https://arxiv.org/abs/2610.41183v2');
   await expect(page.getByRole('link', { name: 'Lean certificate' })).toHaveAttribute('href', /formal\/eaqecc\/README\.md$/);
   await expect(graph.getByRole('link', { name: 'Fig. 6' })).toHaveAttribute('href', 'https://arxiv.org/html/2610.41183v1#A4.F6');
   await expect(graph.getByText(/For prime powers/).locator('annotation')).toHaveText([String.raw`q\ge 3`, String.raw`n\ge 2q+1`, 'q=2', 'n', String.raw`n\ge 5`]);
@@ -340,4 +340,20 @@ test('paper details follow the article on desktop and expand in place on smaller
     expect(panel.y + panel.height).toBeLessThanOrEqual(layout.y + layout.height + 1);
   }
   await expectPageFits(page);
+});
+
+test('the length-72 feature leads to the three exclusions and public computational evidence', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('length-72');
+  await page.getByRole('link', { name: 'Explore the symmetry bound' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The automorphism group of a self-dual [72, 36, 16] code has order at most 2');
+  await expect(page.getByRole('link', { name: 'Programs and recorded outputs' })).toHaveAttribute('href', 'https://github.com/LeGenAI/selfdual72-automorphisms');
+  await expect(page.getByRole('link', { name: 'Archived data on Zenodo' })).toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.24892291');
+  await expect(page.getByRole('link', { name: 'arXiv preprint' })).toHaveAttribute('target', '_blank');
+  const cases = page.getByRole('region', { name: 'Three excluded symmetries' });
+  await expect(cases.getByRole('link')).toHaveCount(3);
+  await expectPageFits(page);
+  await page.getByRole('link', { name: 'Back to research' }).click();
+  await expect(page.getByRole('link', { name: 'Length-72 preprint' })).toBeVisible();
+  await expect(page.locator('#publication-self-dual-72-automorphisms')).toContainText('arXiv:2612.10610 · Preprint');
 });

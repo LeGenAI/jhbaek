@@ -122,7 +122,36 @@ export const nearMdsPaper = {
   },
 } satisfies Publication;
 
+export const symmetryPaper = {
+  title: 'The automorphism group of a self-dual [72, 36, 16] code has order at most 2',
+  slug: 'self-dual-72-automorphisms',
+  authors: 'Jae-Hyun Baek, Jon-Lark Kim',
+  venue: 'arXiv:2612.10610',
+  year: '2026',
+  status: 'Preprint',
+  area: 'Algebraic coding theory · Computational classification',
+  summary: 'If an extremal binary self-dual code of length 72 exists, at most one nonidentity permutation of its coordinates can preserve it. Whether such a code exists is still open.',
+  tldr: 'The symmetry group has order one or two.',
+  role: 'First author, with Jon-Lark Kim.',
+  problem: 'In 1973, Sloane asked whether a binary self-dual code could encode 36 bits in 72 positions while keeping every two distinct codewords at least 16 positions apart. Which coordinate permutations could preserve such a code?',
+  keyIdea: 'A proposed symmetry forces structure on a shorter code. Each of three searches starts from that structure and tests whether it can extend to all 72 coordinates.',
+  methods: ['Enumerate residual codes and test an induced-subgraph condition.', 'Search symmetric bilinear forms in two stages.', 'Classify Hermitian self-dual codes and test whether a Golay code can be glued to each one.'],
+  results: [String.raw`Together with earlier group-theoretic restrictions, the three exclusions give $|\operatorname{Aut}(C)|\le 2$. Any surviving nonidentity symmetry must undo itself when applied twice.`, 'Tomar announced all three exclusions and McGuire also announced the order-three exclusion. Our computations use independent programs. This paper leaves the single-involution case open.'],
+  statusNote: 'Public preprint submitted on 7 December 2026.',
+  topic: 'coding-theory',
+  relatedProjects: [],
+  tags: ['Self-dual codes', 'Automorphism groups', 'Computational classification'],
+  links: {
+    arxiv: 'https://arxiv.org/abs/2612.10610',
+    code: 'https://github.com/LeGenAI/selfdual72-automorphisms',
+    data: 'https://doi.org/10.5281/zenodo.24892291',
+  },
+} satisfies Publication;
+
+export const symmetryPaperPath = `/research/publications/${symmetryPaper.slug}`;
+
 export const publications: Publication[] = [
+  symmetryPaper,
   nearMdsPaper,
   singletonPaper,
   {
@@ -150,10 +179,10 @@ export const publications: Publication[] = [
     },
   },
   {
-    title: 'Researcher-in-the-loop Evolutionary Discovery of Entanglement-assisted Quantum Code Families',
+    title: 'Researcher-in-the-Loop Evolutionary Discovery of Entanglement-Assisted Quantum Code Families',
     slug: 'eaqecc-evolutionary-discovery',
     authors: 'Jae-Hyun Baek, Byung-Sun Won, Jon-Lark Kim',
-    venue: 'arXiv:2610.41183v1',
+    venue: 'arXiv:2610.41183v2',
     year: '2026',
     status: 'Preprint',
     area: 'Quantum coding theory',
@@ -164,12 +193,12 @@ export const publications: Publication[] = [
     keyIdea: 'Describe the candidate family by a coordinate map. Its dimension, radical, and minimum weight supply the algebraic certificate. The stabilizer correspondence then gives the quantum code parameters.',
     methods: ['Program evolution and exact evaluation', 'Algebraic generalization', 'Lean verification of the certificate'],
     results: [String.raw`Theorem 1 applies to prime powers $q\ge 3$ at $n\ge 2q+1$, and to $q=2$ at odd $n\ge 5$.`, 'The family and entanglement lifting together close 54 gaps in the archived tables.'],
-    statusNote: 'Public preprint, version 1.',
+    statusNote: 'Version 2 was submitted on 25 November 2026. The illustrated explanation follows the figures in version 1.',
     topic: 'coding-theory',
     relatedProjects: [],
     tags: ['EAQECC', 'coding theory', 'Lean'],
     links: {
-      paper: 'https://arxiv.org/abs/2610.41183v1',
+      paper: 'https://arxiv.org/abs/2610.41183v2',
       certificate: 'https://github.com/LeGenAI/llm_guided_EAQECC_search/blob/3e7b2e8d42487f1f117f0ab9b457c50701588068/formal/eaqecc/README.md',
       project: '/',
     },

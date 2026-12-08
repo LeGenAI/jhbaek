@@ -8,7 +8,8 @@ import { paperStories } from '@/data/paper-stories';
 import { figuresByPaper } from '@/data/paper-figures';
 import { notFound } from 'next/navigation';
 import { ResearchDetail, DetailSection, DetailList } from '@/components/research-detail';
-import { nearMdsPaper, publications, singletonPaper, singletonPaperPath, sudokuCitation, type PublicationLinkKey } from '@/data/publications';
+import { SymmetryCases } from '@/components/symmetry-cases';
+import { symmetryPaper, symmetryPaperPath, nearMdsPaper, publications, singletonPaper, singletonPaperPath, sudokuCitation, type PublicationLinkKey } from '@/data/publications';
 import { projectArtifacts } from '@/data/projects';
 
 const linkLabels: Record<PublicationLinkKey, string> = {
@@ -67,6 +68,15 @@ function IllustratedPaper({ slug }: { slug: string }) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === symmetryPaper.slug) {
+    const { title, summary: description } = symmetryPaper;
+    const images = [{ url: '/previews/selfdual72-social.png', width: 1200, height: 630, alt: title }];
+    return {
+      title, description, alternates: { canonical: symmetryPaperPath },
+      openGraph: { type: 'article', title, description, url: symmetryPaperPath, images },
+      twitter: { card: 'summary_large_image', title, description, images },
+    };
+  }
   if (slug === nearMdsPaper.slug) {
     const path = `/research/publications/${slug}`;
     return {
@@ -128,7 +138,10 @@ export default async function PublicationDetailPage({ params }: { params: Promis
 
   const relatedArtifacts = projectArtifacts.filter((artifact) => publication.relatedProjects.includes(artifact.slug));
 
-  const links = Object.entries(publication.links ?? {}).map(([key, href]) => ({ label: linkLabels[key as PublicationLinkKey], href }));
+  const labels = slug === symmetryPaper.slug
+    ? { ...linkLabels, code: 'Programs and recorded outputs', data: 'Archived data on Zenodo' }
+    : linkLabels;
+  const links = Object.entries(publication.links ?? {}).map(([key, href]) => ({ label: labels[key as PublicationLinkKey], href }));
 
   const figures = figuresByPaper[slug];
 
@@ -157,8 +170,14 @@ export default async function PublicationDetailPage({ params }: { params: Promis
             <p><MathText>{String.raw`When $\Delta>0$, the code uses $\Delta$ fewer pairs than the bound predicts.`}</MathText></p>
           </DetailSection>
         )}
+        {slug === symmetryPaper.slug && <>
+          <SymmetryCases />
+          <DetailSection title="Checking the computations">
+            <p>Each of the three code directories pairs a quick check with recorded outputs. The quick checks replay small parts of the searches. Separate verification scripts check file hashes and recompute the reported counts from the saved outputs. The Zenodo archive includes the larger census files.</p>
+          </DetailSection>
+        </>}
         {!figures && <DetailSection title="Approach"><p><MathText>{publication.keyIdea}</MathText></p></DetailSection>}
-        {!figures && <DetailList title="Methods" items={publication.methods} />}
+        {!figures && slug !== symmetryPaper.slug && <DetailList title="Methods" items={publication.methods} />}
         {(!figures || publication.topic === 'coding-theory') && publication.results.length > 0 && <DetailList title="Results" items={publication.results} />}
       </div>}
     </ResearchDetail>
