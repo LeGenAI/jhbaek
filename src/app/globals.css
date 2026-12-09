@@ -298,6 +298,9 @@ iframe {
   .source-link {
     @apply inline-flex min-h-11 items-center text-sm font-semibold text-[#225441] underline decoration-[#8aa795] underline-offset-4 hover:decoration-current;
   }
+  .research-source-badge {
+    @apply inline-flex min-h-11 max-w-full items-center rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
   .meta-text {
     @apply text-sm leading-relaxed text-[#4a6258];
   }

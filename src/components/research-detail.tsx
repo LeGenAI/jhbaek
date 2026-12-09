@@ -1,3 +1,4 @@
+import { ResearchSourceLink } from '@/components/research-source-link';
 import { PaperlaneBadge } from '@/components/paperlane-badge';
 import { PublicationNotes } from '@/components/publication-notes';
 import { SiteLink } from '@/components/site-link';
@@ -36,7 +37,7 @@ export function ResearchDetail({ back, title, metadata, byline, venue, summary, 
         {(links.length > 0 || paperlaneRepo) && (
           <div className="mt-2 flex flex-wrap gap-x-6">
             <PaperlaneBadge repo={paperlaneRepo} />
-            {links.map(({ label, href }) => <SiteLink key={label} className="source-link" href={href}>{label}</SiteLink>)}
+            {links.map(link => <ResearchSourceLink key={link.href} {...link} />)}
           </div>
         )}
       </header>

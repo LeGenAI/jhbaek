@@ -1,3 +1,4 @@
+import { ResearchSourceLink } from '@/components/research-source-link';
 import { PaperlaneBadge } from '@/components/paperlane-badge';
 import { ContributorStanding } from '@/components/contributor-rank';
 import { LeftToSolveProblems } from '@/components/left-to-solve-problems';
@@ -118,7 +119,7 @@ export default function ResearchPage() {
             <div className="mt-3 sm:mt-0">
               <div className="flex flex-wrap gap-x-5">
                 <PaperlaneBadge repo={publications.find(paper => paper.slug === work.slug)?.paperlaneRepo} />
-                {work.links.map(({ href, label }) => <SiteLink key={href} href={href} className={textLink}>{label}</SiteLink>)}
+                {work.links.map(link => <ResearchSourceLink key={link.href} {...link} />)}
               </div>
               <p className="mt-1 leading-relaxed">{work.finding}</p>
             </div>
