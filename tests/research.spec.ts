@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { publicationTopics, publications, sudokuCitation } from '../src/data/publications';
 
 async function expectPageFits(page: Page) {
@@ -291,7 +291,7 @@ test('selected research titles open their own articles; external sources open an
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.goBack();
   }
-  for (const label of ['EAQECC preprint', 'Lean certificate', 'Paperlane · Lean build report']) {
+  for (const label of ['EAQECC preprint', 'Lean certificate', 'Paperlane Lean build report for nmds-four-designs']) {
     const source = page.getByRole('link', { name: label, exact: true });
     const href = (await source.getAttribute('href'))!;
     await context.route(href, route => route.fulfill({ contentType: 'text/plain', body: 'External source' }));
@@ -302,6 +302,34 @@ test('selected research titles open their own articles; external sources open an
     expect(await popup.evaluate(() => window.opener === null)).toBe(true);
     await popup.close();
     await expect(page).toHaveURL(/\/research$/);
+  }
+});
+
+test('the three Lean papers link their live Paperlane badges to the matching reports', async ({ page }) => {
+  const papers = [
+    ['near-mds-four-designs', 'near-mds-four-designs', 'nmds-four-designs'],
+    ['eaqecc', 'eaqecc-evolutionary-discovery', 'llm_guided_EAQECC_search'],
+    ['self-dual-codes', 'self-dual-codes-building-up', 'intersection-coding-theory-cohomology'],
+  ];
+  await page.goto('/research');
+  await expect(page.getByRole('link', { name: /Paperlane Lean build report for/ })).toHaveCount(3);
+  for (const [id, slug, repo] of papers) {
+    const base = 'https://pragyaangaur.dev/Paperlane/lean/LeGenAI/' + repo;
+    const name = 'Paperlane Lean build report for ' + repo;
+    const row = page.locator('article#' + id);
+    async function checkBadge(container: Locator) {
+      const badge = container.getByRole('link', { name });
+      await expect(badge).toBeVisible();
+      await expect(badge).toHaveAttribute('href', base + '.html');
+      await expect(badge).toHaveAttribute('target', '_blank');
+      await expect(badge.getByRole('img')).toHaveAttribute('src', base + '.svg');
+    }
+    await checkBadge(row);
+    await row.getByRole('heading').getByRole('link').click();
+    await expect(page).toHaveURL(new RegExp('/research/publications/' + slug + '$'));
+    await checkBadge(page.locator('main > header'));
+    await expectPageFits(page);
+    await page.goBack();
   }
 });
 

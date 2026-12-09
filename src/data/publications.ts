@@ -2,7 +2,7 @@ export const solEvolveThesisUrl = 'https://dcollection.sogang.ac.kr/dcollection/
 
 export type PublicationStatus = 'Published' | 'Accepted' | 'Under Review' | 'Submitted' | 'In Preparation' | 'Unpublished manuscript' | 'Preprint';
 
-export type PublicationLinkKey = 'doi' | 'paper' | 'project' | 'code' | 'source' | 'googleScholar' | 'researchGate' | 'artifact' | 'slides' | 'data' | 'thesis' | 'certificate' | 'specification' | 'openReview' | 'leanArchive' | 'arxiv' | 'plainLanguage' | 'proofs' | 'paperlane';
+export type PublicationLinkKey = 'doi' | 'paper' | 'project' | 'code' | 'source' | 'googleScholar' | 'researchGate' | 'artifact' | 'slides' | 'data' | 'thesis' | 'certificate' | 'specification' | 'openReview' | 'leanArchive' | 'arxiv' | 'plainLanguage' | 'proofs';
 
 export const publicationTopics = {
   'coding-theory': 'Coding theory and combinatorial constructions',
@@ -29,6 +29,7 @@ export type Publication = {
   results: string[];
   statusNote: string;
   verificationNote?: string;
+  paperlaneRepo?: string;
   topic: keyof typeof publicationTopics;
   relatedProjects: string[];
   tags: string[];
@@ -95,6 +96,7 @@ export const singletonPaperPath = `/research/publications/${singletonPaper.slug}
 export const nearMdsPaper = {
   title: 'A second infinite family of near-MDS codes holding 4-designs',
   slug: 'near-mds-four-designs',
+  paperlaneRepo: 'nmds-four-designs',
   authors: 'Jae-Hyun Baek, Jon-Lark Kim',
   venue: 'arXiv:2611.39596',
   year: '2026',
@@ -110,7 +112,7 @@ export const nearMdsPaper = {
     String.raw`For $q=2^h$ with odd $h\ge5$, the new cyclic code has parameters $[q+1,q-5,6]_q$. Each four positions lie in exactly $(q-8)/2$ distinct supports of minimum-weight codewords.`,
     String.raw`For $5\le h\le100$, the dimension-six classification under the specified monomial action of $\mathrm{PGL}(2,q)$ gives two near-MDS twists for odd $h$ and none for even $h$. Extending this uniqueness bound beyond 100 is an open problem.`,
   ],
-  verificationNote: 'Lean Comparator certified 59 statements. The formalization assumes five cited theorems and one computational certificate. The repository includes a separate checker for that certificate. On 8 December 2026, Paperlane built commit 1280bb307a5e on a clean machine and reported zero sorry warnings. Its build history also records a passing build for the proof archive linked here (48a367aa).',
+  verificationNote: 'Lean Comparator certified 59 statements. The formalization assumes five cited theorems and one computational certificate. The repository includes a separate checker for that certificate. Paperlane’s build history includes the pinned proof archive linked here (48a367aa), which built with zero sorry warnings.',
   statusNote: 'Submitted to arXiv on 29 November 2026 (v1).',
   topic: 'coding-theory',
   relatedProjects: [],
@@ -118,7 +120,6 @@ export const nearMdsPaper = {
   links: {
     arxiv: 'https://arxiv.org/abs/2611.39596v1',
     proofs: 'https://github.com/LeGenAI/nmds-four-designs/tree/48a367aa11e45825ef4a25ccb4d7f8613aa8025e',
-    paperlane: 'https://pragyaangaur.dev/Paperlane/lean/LeGenAI/nmds-four-designs.html',
     plainLanguage: 'https://gist.science/paper/2611.39596',
   },
 } satisfies Publication;
@@ -182,6 +183,7 @@ export const publications: Publication[] = [
   {
     title: 'Researcher-in-the-Loop Evolutionary Discovery of Entanglement-Assisted Quantum Code Families',
     slug: 'eaqecc-evolutionary-discovery',
+    paperlaneRepo: 'llm_guided_EAQECC_search',
     authors: 'Jae-Hyun Baek, Byung-Sun Won, Jon-Lark Kim',
     venue: 'arXiv:2610.41183v2',
     year: '2026',
@@ -207,6 +209,7 @@ export const publications: Publication[] = [
   {
     title: 'Formalizing Building-Up Constructions of Self-Dual Codes Through Isotropic Lines in Lean',
     slug: 'self-dual-codes-building-up',
+    paperlaneRepo: 'intersection-coding-theory-cohomology',
     authors: 'Jae-Hyun Baek, Jon-Lark Kim',
     venue: 'AFM',
     year: '2026',

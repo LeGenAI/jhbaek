@@ -1,3 +1,4 @@
+import { PaperlaneBadge } from '@/components/paperlane-badge';
 import { ContributorStanding } from '@/components/contributor-rank';
 import { LeftToSolveProblems } from '@/components/left-to-solve-problems';
 import { resultsPdf } from '@/data/left-to-solve';
@@ -39,7 +40,6 @@ const selectedResearch = [
     links: [
       { label: 'arXiv preprint', href: nearMdsPaper.links.arxiv },
       { label: 'Lean proofs and certificate', href: nearMdsPaper.links.proofs },
-      { label: 'Paperlane · Lean build report', href: nearMdsPaper.links.paperlane },
       { label: 'Gist.Science · AI-generated explanation', href: nearMdsPaper.links.plainLanguage },
     ],
   },
@@ -117,6 +117,7 @@ export default function ResearchPage() {
             </header>
             <div className="mt-3 sm:mt-0">
               <div className="flex flex-wrap gap-x-5">
+                <PaperlaneBadge repo={publications.find(paper => paper.slug === work.slug)?.paperlaneRepo} />
                 {work.links.map(({ href, label }) => <SiteLink key={href} href={href} className={textLink}>{label}</SiteLink>)}
               </div>
               <p className="mt-1 leading-relaxed">{work.finding}</p>

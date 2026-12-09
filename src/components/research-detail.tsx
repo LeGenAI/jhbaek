@@ -1,3 +1,4 @@
+import { PaperlaneBadge } from '@/components/paperlane-badge';
 import { PublicationNotes } from '@/components/publication-notes';
 import { SiteLink } from '@/components/site-link';
 import { MathText } from '@/components/math';
@@ -11,6 +12,7 @@ type DetailProps = {
   title: string;
   metadata: string;
   byline?: string;
+  paperlaneRepo?: string;
   venue?: string;
   summary: string;
   image?: string;
@@ -21,7 +23,7 @@ type DetailProps = {
   children: ReactNode;
 };
 
-export function ResearchDetail({ back, title, metadata, byline, venue, summary, image, figure, explanation, notes, links, children }: DetailProps) {
+export function ResearchDetail({ back, title, metadata, byline, venue, summary, image, figure, explanation, notes, links, paperlaneRepo, children }: DetailProps) {
   return (
     <main className="portfolio-page">
       <Link href={back.href} className="source-link">{back.label}</Link>
@@ -31,8 +33,9 @@ export function ResearchDetail({ back, title, metadata, byline, venue, summary, 
         {byline && <p className="mt-4">{byline}</p>}
         {venue && <p className="meta-text mt-1">{venue}</p>}
         <p className="page-intro">{summary}</p>
-        {links.length > 0 && (
+        {(links.length > 0 || paperlaneRepo) && (
           <div className="mt-2 flex flex-wrap gap-x-6">
+            <PaperlaneBadge repo={paperlaneRepo} />
             {links.map(({ label, href }) => <SiteLink key={label} className="source-link" href={href}>{label}</SiteLink>)}
           </div>
         )}

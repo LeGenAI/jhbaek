@@ -18,7 +18,6 @@ const linkLabels: Record<PublicationLinkKey, string> = {
   arxiv: 'arXiv preprint',
   plainLanguage: 'Gist.Science · AI-generated explanation',
   proofs: 'Lean proofs and certificate',
-  paperlane: 'Paperlane · Lean build report',
   leanArchive: 'Lean proofs and Comparator verdicts (ZIP)',
   certificate: 'Lean certificate',
   specification: 'Comparator specification (v2)',
@@ -150,9 +149,11 @@ export default async function PublicationDetailPage({ params }: { params: Promis
     <ResearchDetail back={{ href: '/research', label: 'Back to research' }} title={publication.title}
       metadata={publication.status + ' · ' + publication.area} byline={publication.authors}
       venue={publication.venue + ' · ' + publication.year} summary={publication.summary} image={publication.image} figure={publication.figure} explanation={figures && <IllustratedPaper slug={slug} />} links={links}
+      paperlaneRepo={publication.paperlaneRepo}
       notes={<>
         <DetailSection title="My role"><p>{publication.role}</p></DetailSection>
         {publication.verificationNote && <DetailSection title="Lean verification"><p>{publication.verificationNote}</p></DetailSection>}
+        {publication.paperlaneRepo && <DetailSection title="Independent build check"><p>Paperlane runs <code>lake build</code> on a clean clone, counts <code>sorry</code> warnings, and lists the axioms used by each theorem. The report identifies the commit it checked. The authors’ Comparator records document the statements checked against the paper.</p></DetailSection>}
         <DetailSection title="Publication status"><p>{publication.statusNote}</p></DetailSection>
         {relatedArtifacts.length > 0 && (
           <DetailSection title="Related projects">

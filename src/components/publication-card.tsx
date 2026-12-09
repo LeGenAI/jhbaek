@@ -1,3 +1,4 @@
+import { PaperlaneBadge } from '@/components/paperlane-badge';
 import { SiteLink } from '@/components/site-link';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -21,7 +22,6 @@ const linkLabels: Record<PublicationLinkKey, string> = {
   arxiv: 'arXiv preprint',
   plainLanguage: 'Gist.Science · AI-generated explanation',
   proofs: 'Lean proofs and certificate',
-  paperlane: 'Paperlane · Lean build report',
   leanArchive: 'Lean proofs and Comparator verdicts (ZIP)',
   googleScholar: 'Google Scholar',
   researchGate: 'ResearchGate',
@@ -99,6 +99,7 @@ export function PublicationCard({ publication }: { publication: Publication }) {
           <Link href={`/research/publications/${publication.slug}`} className="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-blue-800">
             Detail page
           </Link>
+          <PaperlaneBadge repo={publication.paperlaneRepo} />
           {publication.links
             ? Object.entries(publication.links).map(([label, href]) =>
                 href ? (
