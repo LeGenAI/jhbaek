@@ -99,7 +99,7 @@ export default function ResearchPage() {
   return (
     <main className="portfolio-page">
       <h1 className="page-title">Research map</h1>
-      <p className="page-intro">Select an arrow to read two papers together. Each path identifies a shared method, mathematical structure, or question and links to the passages or code behind it.</p>
+      <p className="page-intro">Select a paper to explore its work, or follow an arrow to read two papers together. “Uses result” marks a construction used in the next paper. The other paths pair papers by method, structure, or question.</p>
       <ResearchMap papers={mapPapers} connections={mapConnections} />
       <h2 className="section-title mt-10">Selected Research in Formal Verification</h2>
       <nav aria-label="Research sections" className="mt-3 grid grid-cols-2 gap-x-3 sm:flex sm:flex-wrap sm:gap-x-5">

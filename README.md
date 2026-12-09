@@ -26,7 +26,7 @@ Open [localhost:3000/research](http://localhost:3000/research). Run `npm run bui
 
 ## Updating the research map
 
-New entries in `src/data/publications.ts` appear under Independent papers by default. To draw a reading path, add the pair to `readings` in `src/data/research-map.ts` with a short title, the specific method, structure or question the papers share, and a source for each end of the arrow. Dagre updates the layout. CI checks the endpoints, source links and acyclicity.
+Every entry in `src/data/publications.ts` appears as a selectable node, including papers with no curated connections. To draw a reading path, add the pair to `readings` in `src/data/research-map.ts` with a short title, the reused result or specific method, structure or question the papers share, and a source for each end of the arrow. Dagre updates the layout. CI checks the endpoints, source links and acyclicity.
 
 ## Browser tests
 

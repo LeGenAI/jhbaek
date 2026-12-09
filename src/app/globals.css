@@ -446,9 +446,6 @@ html:has(.proof-viewer[open]) {
 .map-reading p { max-width: 70ch; margin-top: .6rem; font-size: .94rem; line-height: 1.55; }
 .map-sources { gap: 0 1rem; margin-top: .3rem; }
 .map-articles { border-top: 1px solid var(--map-rule); margin-top: .4rem; }
-.map-independent { padding: .35rem 0; }
-.map-independent summary { cursor: pointer; padding: .75rem 0; font-weight: 600; }
-.map-independent ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
 .research-map :focus-visible { outline: 2px solid #315940; outline-offset: 2px; }
 @media (min-width: 980px) {
   .map-layout { grid-template-columns: minmax(0, 1fr) minmax(19rem, .50fr); }
@@ -457,4 +454,13 @@ html:has(.proof-viewer[open]) {
 @media (max-width: 400px) {
   .map-inspector { padding: .85rem; }
   .map-toolbar .source-link { font-size: .78rem; }
+}
+
+.map-isolated .react-flow__handle { visibility: hidden; }
+@media (max-width: 640px) {
+  .map-canvas:not(.map-pair) .map-node-year { display: none; }
+  .map-canvas:not(.map-pair) .map-node-title { -webkit-line-clamp: 3; font-size: 15px; line-height: 17px; }
+  .map-canvas:not(.map-pair) .react-flow__node-default { display: grid; align-content: center; padding-inline: 5px; }
+  .map-canvas .react-flow__controls { flex-direction: row; }
+  .map-canvas:not(.map-pair) { height: 390px; }
 }
