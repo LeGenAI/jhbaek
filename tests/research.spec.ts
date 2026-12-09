@@ -20,7 +20,7 @@ test('CV entry exposes the papers, proofs and reviewer instructions', async ({ p
     'Reviewer reproduction': 'https://github.com/LeGenAI/sol_evolve#reviewer-reproduction',
   };
   for (const [label, href] of Object.entries(links)) {
-    const link = page.getByRole('link', { name: label, exact: true });
+    const link = page.locator('article[id]').getByRole('link', { name: label });
     await expect(link).toHaveAttribute('href', href);
     expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   }
@@ -43,8 +43,8 @@ test('CV entry exposes the papers, proofs and reviewer instructions', async ({ p
     }
   }
   const topicsNav = page.getByRole('navigation', { name: 'Publication topics' });
-  await topicsNav.getByRole('link', { name: 'Computational pathology' }).click();
-  await expect(page.getByRole('heading', { name: 'Computational pathology', exact: true })).toBeInViewport();
+  await topicsNav.getByRole('link', { name: 'Document retrieval' }).click();
+  await expect(page.getByRole('heading', { name: 'Document retrieval', exact: true })).toBeInViewport();
   await expectPageFits(page);
   await expect(entries.filter({ hasText: 'Shortest Self-Orthogonal Embeddings' })).toHaveCount(0);
   await page.getByRole('link', { name: /Sudoku/i }).click();
@@ -59,6 +59,18 @@ test('CV entry exposes the papers, proofs and reviewer instructions', async ({ p
   await expect(page.locator('#eaqecc')).toBeVisible();
   await page.goto('/research/publications/shortest-self-orthogonal-embeddings-binary-codes');
   await expect(page).toHaveURL(/publications\/solevolve-evolutionary-discovery$/);
+});
+
+test('publication rows expose source badges and omit submission-only records', async ({ page }) => {
+  await page.goto('/research');
+  for (const row of await page.locator('#publications li').all()) {
+    await expect(row.locator('a.research-source-badge').first()).toBeVisible();
+  }
+  await expect(page.locator('main')).not.toContainText(/Physical Review A|BMC|AY13069/);
+  const privatePath = '/research/publications/mekanet-tiling-enhanced-semisupervised-megakaryocytes';
+  await expect(page.locator(`a[href="${privatePath}"]`)).toHaveCount(0);
+  expect(await (await page.request.get('/sitemap.xml')).text()).not.toContain(privatePath);
+  expect((await page.request.get(privatePath)).status()).toBe(404);
 });
 
 test('AMC lists the determinant paper by citation year and links its published version first', async ({ page }) => {
@@ -190,12 +202,12 @@ test('home leads to the Singleton bound paper, original diagram and proof archiv
   const toggle = page.getByRole('button', { name: 'Paper details' });
   if (await toggle.isVisible()) await toggle.click();
   await expect(page.getByText(/contributed equally/)).toBeVisible();
-  await expect(page.getByText('Submitted · Quantum coding theory · Lean 4')).toBeVisible();
-  await expect(page.getByText(/Physical Review A received the manuscript on 23 November 2026/)).toBeVisible();
+  await expect(page.getByText('Preprint · Quantum coding theory · Lean 4')).toBeVisible();
+  await expect(page.getByText(/The public preprint, arXiv:2611.32126v1/)).toBeVisible();
   const bound = page.locator('.katex-display').filter({ has: page.locator('annotation', { hasText: String.raw`2(d-1)\le n-k+c` }) });
   await expect(bound).toBeVisible();
   await expect(page.locator('math msub').first()).toBeAttached();
-  await expect(page.getByRole('link', { name: 'Paper', exact: true })).toHaveAttribute('href', 'https://arxiv.org/abs/2611.32126v1');
+  await expect(page.getByRole('link', { name: /^Paper · arXiv/ })).toHaveAttribute('href', 'https://arxiv.org/abs/2611.32126v1');
   await expect(page.getByRole('link', { name: /Lean proofs and Comparator/ })).toHaveAttribute('href', 'https://zenodo.org/records/24488547/files/lean.zip');
   await expectPageFits(page);
   for (const path of [new URL(page.url()).pathname, '/']) {
@@ -305,7 +317,7 @@ test('selected research titles open their own articles; external sources open an
     await page.goBack();
   }
   for (const label of ['EAQECC preprint', 'Lean certificate', 'Paperlane Lean build report for nmds-four-designs']) {
-    const source = page.getByRole('link', { name: label, exact: true });
+    const source = page.locator('article[id]').getByRole('link', { name: label });
     const href = (await source.getAttribute('href'))!;
     await context.route(href, route => route.fulfill({ contentType: 'text/plain', body: 'External source' }));
     const popupPromise = page.waitForEvent('popup');

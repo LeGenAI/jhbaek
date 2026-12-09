@@ -1,41 +1,18 @@
 import { PaperlaneBadge } from '@/components/paperlane-badge';
-import { SiteLink } from '@/components/site-link';
+import { ResearchSourceLink } from '@/components/research-source-link';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ExternalLink } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import type { Publication, PublicationLinkKey } from '@/data/publications';
+import { publicationSourceLinks, type Publication } from '@/data/publications';
 
 const statusStyles: Record<Publication['status'], string> = {
   Preprint: 'bg-slate-100 text-slate-700 border-slate-200',
   Published: 'bg-emerald-100 text-emerald-800 border-emerald-200',
   Accepted: 'bg-blue-100 text-blue-800 border-blue-200',
   'Under Review': 'bg-amber-100 text-amber-800 border-amber-200',
-  Submitted: 'bg-slate-100 text-slate-700 border-slate-200',
   'Unpublished manuscript': 'bg-zinc-100 text-zinc-700 border-zinc-200',
   'In Preparation': 'bg-zinc-100 text-zinc-700 border-zinc-200',
-};
-
-const linkLabels: Record<PublicationLinkKey, string> = {
-  openReview: 'OpenReview',
-  arxiv: 'arXiv preprint',
-  plainLanguage: 'Gist.Science · AI-generated explanation',
-  proofs: 'Lean proofs and certificate',
-  leanArchive: 'Lean proofs and Comparator verdicts (ZIP)',
-  googleScholar: 'Google Scholar',
-  researchGate: 'ResearchGate',
-  paper: 'Paper',
-  thesis: 'Master’s thesis (Sogang University)',
-  code: 'Code',
-  project: 'Project',
-  doi: 'DOI',
-  certificate: 'Lean certificate',
-  specification: 'Comparator specification (v2)',
-  source: 'Source',
-  artifact: 'Artifact',
-  slides: 'Slides',
-  data: 'Data',
 };
 
 export function PublicationCard({ publication }: { publication: Publication }) {
@@ -100,20 +77,7 @@ export function PublicationCard({ publication }: { publication: Publication }) {
             Detail page
           </Link>
           <PaperlaneBadge repo={publication.paperlaneRepo} />
-          {publication.links
-            ? Object.entries(publication.links).map(([label, href]) =>
-                href ? (
-                  <SiteLink
-                    key={label}
-                    href={href}
-                    className="inline-flex items-center gap-1 font-medium text-blue-600 hover:text-blue-800"
-                  >
-                    {linkLabels[label as PublicationLinkKey] ?? label}
-                    <ExternalLink className="h-3 w-3" />
-                  </SiteLink>
-                ) : null,
-              )
-            : null}
+          {publicationSourceLinks(publication).map(link => <ResearchSourceLink key={link.href} {...link} />)}
         </div>
       </CardContent>
     </Card>

@@ -1,3 +1,4 @@
+import { ResearchSourceLink } from '@/components/research-source-link';
 import { SiteLink } from '@/components/site-link';
 import type { Metadata } from 'next';
 import { Equation, MathText } from '@/components/math';
@@ -9,29 +10,8 @@ import { figuresByPaper } from '@/data/paper-figures';
 import { notFound } from 'next/navigation';
 import { ResearchDetail, DetailSection, DetailList } from '@/components/research-detail';
 import { SymmetryCases } from '@/components/symmetry-cases';
-import { symmetryPaper, symmetryPaperPath, nearMdsPaper, publications, singletonPaper, singletonPaperPath, sudokuCitation, type PublicationLinkKey } from '@/data/publications';
+import { symmetryPaper, symmetryPaperPath, nearMdsPaper, publications, singletonPaper, singletonPaperPath, sudokuCitation, publicationSourceLinks } from '@/data/publications';
 import { projectArtifacts } from '@/data/projects';
-
-const linkLabels: Record<PublicationLinkKey, string> = {
-  doi: 'DOI',
-  openReview: 'OpenReview',
-  arxiv: 'arXiv preprint',
-  plainLanguage: 'Gist.Science · AI-generated explanation',
-  proofs: 'Lean proofs and certificate',
-  leanArchive: 'Lean proofs and Comparator verdicts (ZIP)',
-  certificate: 'Lean certificate',
-  specification: 'Comparator specification (v2)',
-  paper: 'Paper',
-  thesis: 'Master’s thesis (Sogang University)',
-  project: 'Project',
-  code: 'Code',
-  source: 'Source',
-  googleScholar: 'Google Scholar',
-  researchGate: 'ResearchGate',
-  artifact: 'Artifact',
-  slides: 'Slides',
-  data: 'Data',
-};
 
 function IllustratedPaper({ slug }: { slug: string }) {
   const sections = paperStories[slug];
@@ -109,7 +89,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
         <p className="mt-4">{sudokuCitation.authors}</p>
         <p className="meta-text mt-2"><cite>{sudokuCitation.venue}</cite> · {sudokuCitation.issue}</p>
         <div className="mt-3 flex flex-wrap gap-x-6">
-          <SiteLink href={sudokuCitation.href} className="source-link">Read on IEEE Xplore</SiteLink>
+          <ResearchSourceLink href={sudokuCitation.href} label="Read on IEEE Xplore" />
           <a href="#play" className="source-link">Try a puzzle</a>
         </div>
         <IllustratedPaper slug={slug} />
@@ -138,10 +118,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
 
   const relatedArtifacts = projectArtifacts.filter((artifact) => publication.relatedProjects.includes(artifact.slug));
 
-  const labels = slug === symmetryPaper.slug
-    ? { ...linkLabels, code: 'Programs and recorded outputs', data: 'Archived data on Zenodo' }
-    : linkLabels;
-  const links = Object.entries(publication.links ?? {}).map(([key, href]) => ({ label: labels[key as PublicationLinkKey], href }));
+  const links = publicationSourceLinks(publication);
 
   const figures = figuresByPaper[slug];
 

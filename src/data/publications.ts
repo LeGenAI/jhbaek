@@ -1,6 +1,6 @@
 export const solEvolveThesisUrl = 'https://dcollection.sogang.ac.kr/dcollection/srch/srchDetail/000000082888?localeParam=en';
 
-export type PublicationStatus = 'Published' | 'Accepted' | 'Under Review' | 'Submitted' | 'In Preparation' | 'Unpublished manuscript' | 'Preprint';
+export type PublicationStatus = 'Published' | 'Accepted' | 'Under Review' | 'In Preparation' | 'Unpublished manuscript' | 'Preprint';
 
 export type PublicationLinkKey = 'doi' | 'paper' | 'project' | 'code' | 'source' | 'googleScholar' | 'researchGate' | 'artifact' | 'slides' | 'data' | 'thesis' | 'certificate' | 'specification' | 'openReview' | 'leanArchive' | 'arxiv' | 'plainLanguage' | 'proofs';
 
@@ -9,7 +9,6 @@ export const publicationTopics = {
   'reasoning-evaluation': 'Mathematical reasoning and model evaluation',
   'document-retrieval': 'Document retrieval',
   'time-series-forecasting': 'Time-series forecasting',
-  'computational-pathology': 'Computational pathology',
 } as const;
 
 export type Publication = {
@@ -58,9 +57,9 @@ export const singletonPaper = {
   title: 'Validity and maximum violation of the entanglement-assisted quantum Singleton bound for linear stabilizer codes',
   slug: 'entanglement-assisted-quantum-singleton-bound' as const,
   authors: 'Jae-Hyun Baek, Byung-Sun Won, Jon-Lark Kim',
-  venue: 'Physical Review A',
+  venue: 'arXiv:2611.32126v1',
   year: '2026',
-  status: 'Submitted',
+  status: 'Preprint',
   area: 'Quantum coding theory · Lean 4',
   summary: 'A six-qubit code corrects four erasures with two shared entangled pairs. The Brun–Devetak–Hsieh bound predicts at least three. We determine when the bound holds for linear entanglement-assisted stabilizer codes and how large the gap can be.',
   tldr: 'The Singleton defect determines when shared entanglement can beat the usual bound.',
@@ -73,7 +72,7 @@ export const singletonPaper = {
     String.raw`For $k=\sigma$, Theorem 2 gives $\Delta\le M_q(2k)-2k$. Here $M_q(2k)$ is the longest classical MDS code length in dimension $2k$ over $\mathbb{F}_q$. When $2k\le q$ and $M_q(2k)=q+1$, the constructions attain $\Delta=q+1-2k$ (Corollary 4).`,
     String.raw`For $k<\sigma$, classical codes of larger defect bound the violation. For one logical qudit, the exact maximum is $\Delta_{\max}=(q-1)\sigma$ (Corollary 18).`,
   ],
-  statusNote: 'Physical Review A received the manuscript on 23 November 2026 as a Regular Article in its Quantum information science section. The public preprint, arXiv:2611.32126v1, appeared on 24 November 2026.',
+  statusNote: 'The public preprint, arXiv:2611.32126v1, appeared on 24 November 2026.',
   verificationNote: 'Appendix D.4 gives the scope of each Lean statement. Some classical MDS lengths enter as literature assumptions. The numerical code evaluations in Tables 3–4 are separate computations.',
   topic: 'coding-theory',
   relatedProjects: [],
@@ -403,27 +402,34 @@ export const publications: Publication[] = [
     image: '/ISIS/slide1.png',
     links: { source: '/ISIS/intro.txt' },
   },
-  {
-    title: 'MekaNet: A Tiling-Enhanced Semi-Supervised Detection Framework for Megakaryocytes',
-    slug: 'mekanet-tiling-enhanced-semisupervised-megakaryocytes',
-    authors: 'Jae-Hyun Baek et al.',
-    venue: 'BMC',
-    year: '2025',
-    status: 'Submitted',
-    area: 'Medical AI / Pathology',
-    summary: 'This study addresses megakaryocyte detection when whole-slide images are large and cell annotations are sparse. It examines how dividing a slide into tiles affects the scale of a cell seen by the detector, alongside semi-supervised learning from labeled and unlabeled material.',
-    tldr: 'A submitted MekaNet manuscript focused on tiling and semi-supervised detection for megakaryocytes.',
-    role: 'I contributed to the whole-slide data pipeline, evaluation, and manuscript preparation.',
-    problem: 'How can a detector learn from large tissue slides when only a fraction of the cells have annotations?',
-    keyIdea: 'Split slides into tiles to retain cell detail, and combine labeled and unlabeled examples during detector training.',
-    methods: ['Tiling strategy', 'Semi-supervised detection', 'WSI/pathology preprocessing', 'Detection evaluation'],
-    results: [],
-    statusNote: 'Submitted to BMC.',
-    topic: 'computational-pathology',
-    relatedProjects: ['mekanet-medical-ai'],
-    tags: ['MekaNet', 'tiling', 'semi-supervised learning', 'megakaryocyte', 'WSI'],
-    image: '/meka-release.png',
-  },
 ];
 
 export const featuredPublications = publications.filter((publication) => publication.featured);
+
+const linkLabels: Record<PublicationLinkKey, string> = {
+  doi: 'DOI',
+  openReview: 'OpenReview',
+  arxiv: 'arXiv preprint',
+  plainLanguage: 'Gist.Science · AI-generated explanation',
+  proofs: 'Lean proofs and certificate',
+  leanArchive: 'Lean proofs and Comparator verdicts (ZIP)',
+  certificate: 'Lean certificate',
+  specification: 'Comparator specification (v2)',
+  paper: 'Paper',
+  thesis: 'Master’s thesis (Sogang University)',
+  project: 'Project',
+  code: 'Code',
+  source: 'Source',
+  googleScholar: 'Google Scholar',
+  researchGate: 'ResearchGate',
+  artifact: 'Artifact',
+  slides: 'Slides',
+  data: 'Data',
+};
+
+export function publicationSourceLinks(publication: Publication) {
+  const labels = publication.slug === symmetryPaper.slug
+    ? { ...linkLabels, code: 'Programs and recorded outputs', data: 'Archived data on Zenodo' }
+    : linkLabels;
+  return Object.entries(publication.links ?? {}).map(([key, href]) => ({ label: labels[key as PublicationLinkKey], href }));
+}

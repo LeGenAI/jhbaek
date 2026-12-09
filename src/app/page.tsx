@@ -1,3 +1,4 @@
+import { ResearchSourceLink } from '@/components/research-source-link';
 import { GraphCards } from '@/components/graph-cards';
 import { ContributorStanding } from '@/components/contributor-rank';
 import { graphProof, resultsPdf } from '@/data/left-to-solve';
@@ -10,7 +11,7 @@ import { FigureViewer } from '@/components/paper-figure';
 import { proofDiagram } from '@/data/paper-figures';
 import { SymmetryCases } from '@/components/symmetry-cases';
 import { symmetryPaper, symmetryPaperPath, singletonPaper, singletonPaperPath } from '@/data/publications';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { EaqeccProof } from '@/components/eaqecc-proof';
 
 export const metadata: Metadata = {
@@ -45,7 +46,7 @@ export default function Home() {
               <p className="meta-text mt-3">{symmetryPaper.authors} · 7 December 2026 · Preprint</p>
               <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
                 <Link href={symmetryPaperPath} className="inline-flex min-h-11 items-center gap-2 rounded bg-[#173f35] px-4 text-sm font-semibold text-white hover:bg-[#245848]">Explore the symmetry bound <ArrowRight size={16} aria-hidden="true" /></Link>
-                <SiteLink href={symmetryPaper.links.arxiv} className="source-link">Read the preprint</SiteLink>
+                <ResearchSourceLink href={symmetryPaper.links.arxiv} label="Read the preprint" />
               </div>
             </div>
           </section>
@@ -90,8 +91,8 @@ export default function Home() {
               <p className="meta-text mt-3">Jae-Hyun Baek and Byung-Sun Won (equal contribution), Jon-Lark Kim · {singletonPaper.venue} · {singletonPaper.status}</p>
               <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
                 <Link href={singletonPaperPath} className="inline-flex min-h-11 items-center gap-2 rounded bg-[#173f35] px-4 text-sm font-semibold text-white hover:bg-[#245848]">Explore the proof <ArrowRight size={16} aria-hidden="true" /></Link>
-                <SiteLink href={singletonPaper.links.paper} className="source-link">arXiv preprint</SiteLink>
-                <SiteLink href={singletonPaper.links.artifact} className="source-link">Lean proof archive</SiteLink>
+                <ResearchSourceLink href={singletonPaper.links.paper} label="arXiv preprint" />
+                <ResearchSourceLink href={singletonPaper.links.artifact} label="Lean proof archive" />
               </div>
             </div>
           </div>
@@ -103,8 +104,8 @@ export default function Home() {
             <h2 id="october-construction" className="section-title">Searching for quantum codes</h2>
             <p className="page-intro">Our search programs found finite qubit constructions. We used their structure to derive a family of quantum codes. Lean checks the dimension, radical, and weight results. The paper applies the stabilizer correspondence to obtain the code parameters.</p>
             <div className="mt-2 flex flex-wrap gap-x-5">
-              <SiteLink href="https://arxiv.org/abs/2610.41183v2" className="source-link">EAQECC paper <ArrowUpRight size={16} aria-hidden="true" /></SiteLink>
-              <SiteLink href="https://github.com/LeGenAI/llm_guided_EAQECC_search/blob/3e7b2e8d42487f1f117f0ab9b457c50701588068/formal/eaqecc/README.md" className="source-link">Lean certificate</SiteLink>
+              <ResearchSourceLink href="https://arxiv.org/abs/2610.41183v2" label="EAQECC paper" />
+              <ResearchSourceLink href="https://github.com/LeGenAI/llm_guided_EAQECC_search/blob/3e7b2e8d42487f1f117f0ab9b457c50701588068/formal/eaqecc/README.md" label="Lean certificate" />
             </div>
           </div>
           <EaqeccProof />

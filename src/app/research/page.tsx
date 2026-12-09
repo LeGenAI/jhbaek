@@ -8,7 +8,7 @@ import { figuresByPaper } from '@/data/paper-figures';
 import { academicProfiles } from '@/data/profiles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { symmetryPaperPath, nearMdsPaper, publicationTopics, publications, singletonPaper, singletonPaperPath, solEvolveThesisUrl, sudokuCitation, type PublicationStatus } from '@/data/publications';
+import { symmetryPaperPath, nearMdsPaper, publicationSourceLinks, publicationTopics, publications, singletonPaper, singletonPaperPath, solEvolveThesisUrl, sudokuCitation, type PublicationStatus } from '@/data/publications';
 
 // Publication decisions should be visible on the next visit after a deployment.
 export const dynamic = 'force-dynamic';
@@ -84,7 +84,7 @@ const textLink = 'source-link';
 
 const statusOrder: Record<PublicationStatus, number> = {
   Published: 0, Accepted: 1, Preprint: 2,
-  'Under Review': 5, Submitted: 6, 'In Preparation': 7, 'Unpublished manuscript': 8,
+  'Under Review': 5, 'In Preparation': 7, 'Unpublished manuscript': 8,
 };
 
 export default function ResearchPage() {
@@ -163,6 +163,12 @@ export default function ResearchPage() {
                       <Link className="block py-1 text-base font-semibold leading-snug hover:text-[#225441] hover:underline" href={`/research/publications/${paper.slug}`}>{paper.title}</Link>
                       <p className="meta-text">{paper.venue} · {paper.status}{'publishedOnline' in paper && paper.publishedOnline && ` online on ${paper.publishedOnline}`}</p>
                       <p className="mt-2 max-w-prose leading-relaxed">{paper.summary}</p>
+                      <div className="flex flex-wrap gap-x-3">
+                        {('href' in paper
+                          ? [{ href: paper.href, label: 'Read on IEEE Xplore' }]
+                          : publicationSourceLinks(paper).filter(({ href }) => (href.startsWith('https://') || href.endsWith('.txt')) && !href.startsWith('https://scholar.google.'))
+                        ).map(link => <ResearchSourceLink key={link.href} {...link} />)}
+                      </div>
                       {figuresByPaper[paper.slug] && (
                         <Link className={textLink} href={`/research/publications/${paper.slug}#figures`}>
                           Read the illustrated explanation

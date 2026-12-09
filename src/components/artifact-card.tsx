@@ -1,3 +1,4 @@
+import { ResearchSourceLink } from '@/components/research-source-link';
 import { SiteLink } from '@/components/site-link';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,7 +20,7 @@ export function ArtifactCard({ artifact }: { artifact: ProjectArtifact }) {
         <p className="mt-2 leading-relaxed">{artifact.summary}</p>
         <div className="flex flex-wrap gap-x-5">
           {artifact.artifactLinks ? Object.entries(artifact.artifactLinks).map(([key, href]) => (
-            <SiteLink key={key} className="source-link" href={href}>{artifactLinkLabels[key as ArtifactLinkKey]}</SiteLink>
+            <ResearchSourceLink key={key} href={href} label={artifactLinkLabels[key as ArtifactLinkKey]} />
           )) : artifact.link && <SiteLink className="source-link" href={artifact.link}>Visit project</SiteLink>}
         </div>
       </div>
