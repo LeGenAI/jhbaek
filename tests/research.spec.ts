@@ -11,7 +11,8 @@ test('CV entry exposes the papers, proofs and reviewer instructions', async ({ p
   const response = await page.goto('/research');
   expect(response?.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Selected Research in Formal Verification');
-  await expect(page.getByRole('link', { name: 'Proof map and results' })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#singleton-bound h2 a')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', { name: /Proof map and results|SolEvolve manuscript details/ })).toHaveCount(0);
   const links = {
     'Lean certificate': 'https://github.com/LeGenAI/llm_guided_EAQECC_search/blob/3e7b2e8d42487f1f117f0ab9b457c50701588068/formal/eaqecc/README.md',
     'EAQECC preprint': 'https://arxiv.org/abs/2610.41183v2',
@@ -313,6 +314,8 @@ test('selected research titles open their own articles; external sources open an
   await page.goto('/research');
   for (const [id, slug] of selected) {
     const link = page.locator('article#' + id).getByRole('heading').getByRole('link');
+    const title = publications.find(paper => paper.slug === slug)!.title;
+    await expect(link).toHaveText(title);
     await link.click();
     await expect(page).toHaveURL(new RegExp('/research/publications/' + slug + '$'));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

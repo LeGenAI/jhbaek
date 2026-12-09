@@ -8,7 +8,7 @@ import { figuresByPaper } from '@/data/paper-figures';
 import { academicProfiles } from '@/data/profiles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { symmetryPaperPath, nearMdsPaper, publicationSourceLinks, publicationTopics, publications, singletonPaper, singletonPaperPath, solEvolveThesisUrl, sudokuCitation, type PublicationStatus } from '@/data/publications';
+import { symmetryPaperPath, nearMdsPaper, publicationSourceLinks, publicationTopics, publications, singletonPaper, solEvolveThesisUrl, sudokuCitation, type PublicationStatus } from '@/data/publications';
 
 // Publication decisions should be visible on the next visit after a deployment.
 export const dynamic = 'force-dynamic';
@@ -23,11 +23,9 @@ const selectedResearch = [
   {
     id: 'singleton-bound',
     slug: 'entanglement-assisted-quantum-singleton-bound',
-    title: 'When does the entanglement-assisted Singleton bound hold?',
     credit: `Jae-Hyun Baek and Byung-Sun Won (equal contribution), Jon-Lark Kim · ${singletonPaper.venue} · ${singletonPaper.status}`,
     finding: singletonPaper.summary,
     links: [
-      { label: 'Proof map and results', href: singletonPaperPath },
       { label: 'Singleton bound preprint', href: singletonPaper.links.paper },
       { label: 'Lean proof archive', href: singletonPaper.links.artifact },
     ],
@@ -35,7 +33,6 @@ const selectedResearch = [
   {
     id: nearMdsPaper.slug,
     slug: nearMdsPaper.slug,
-    title: 'Near-MDS codes holding 4-designs',
     credit: `${nearMdsPaper.authors} · ${nearMdsPaper.year} preprint`,
     finding: 'We constructed a second family with the Tang–Ding design parameters. The two designs cover the same five-point sets, yet no relabeling takes one design to the other.',
     links: [
@@ -47,7 +44,6 @@ const selectedResearch = [
   {
     id: 'eaqecc',
     slug: 'eaqecc-evolutionary-discovery',
-    title: 'Entanglement-assisted quantum codes',
     credit: 'Jae-Hyun Baek, Byung-Sun Won, Jon-Lark Kim · 2026 preprint',
     finding: 'We derived a family of quantum codes from finite constructions found by program search. Lean checks the algebraic certificate for Theorem 1. The family and entanglement lifting close 54 gaps in archived code tables.',
     links: [
@@ -58,7 +54,6 @@ const selectedResearch = [
   {
     id: 'self-dual-codes',
     slug: 'self-dual-codes-building-up',
-    title: 'Building up self-dual codes in Lean',
     credit: 'Jae-Hyun Baek, Jon-Lark Kim · AFM · Under review',
     finding: 'We studied when removing two coordinates reverses a building-up construction. Theorem 3.15 in v2 fixes the pairing of the coordinates and gives a rank-r normal form. The pinned Comparator file states the two Lean goals in Listing 9.',
     links: [
@@ -69,16 +64,18 @@ const selectedResearch = [
   {
     id: 'solevolve',
     slug: 'solevolve-evolutionary-discovery',
-    title: 'SolEvolve',
     credit: 'Lead developer · Under review at Neurocomputing',
     finding: 'I built an LLM-guided system for searching combinatorial constructions. The reviewer command checks bundled witnesses, including Lucas-cube center sets, and writes a report without calling an LLM.',
     links: [
       { label: 'Reviewer reproduction', href: 'https://github.com/LeGenAI/sol_evolve#reviewer-reproduction' },
       { label: 'Master’s thesis (Sogang University)', href: solEvolveThesisUrl },
-      { label: 'SolEvolve manuscript details', href: '/research/publications/solevolve-evolutionary-discovery' },
     ],
   },
-];
+].map(work => {
+  const publication = publications.find(paper => paper.slug === work.slug);
+  if (!publication) throw new Error(`Missing selected publication: ${work.slug}`);
+  return { ...work, title: publication.title, paperlaneRepo: publication.paperlaneRepo };
+});
 
 const textLink = 'source-link';
 
@@ -118,7 +115,7 @@ export default function ResearchPage() {
             </header>
             <div className="mt-3 sm:mt-0">
               <div className="flex flex-wrap gap-x-5">
-                <PaperlaneBadge repo={publications.find(paper => paper.slug === work.slug)?.paperlaneRepo} />
+                <PaperlaneBadge repo={work.paperlaneRepo} />
                 {work.links.map(link => <ResearchSourceLink key={link.href} {...link} />)}
               </div>
               <p className="mt-1 leading-relaxed">{work.finding}</p>
