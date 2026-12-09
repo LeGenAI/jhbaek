@@ -28,6 +28,7 @@ export type Publication = {
   methods: string[];
   results: string[];
   statusNote: string;
+  publishedOnline?: string;
   verificationNote?: string;
   paperlaneRepo?: string;
   topic: keyof typeof publicationTopics;
@@ -160,9 +161,10 @@ export const publications: Publication[] = [
     title: 'An integer determinant approach to the length of Type II codes and the weights of shadows',
     slug: 'type-ii-codes-and-shadow-weights',
     authors: 'Jae-Hyun Baek, Jon-Lark Kim',
-    venue: 'Advances in Mathematics of Communications',
-    year: '2026',
-    status: 'Accepted',
+    venue: 'Advances in Mathematics of Communications, vol. 28, article 101104',
+    year: '2027',
+    status: 'Published',
+    publishedOnline: '9 December 2026',
     area: 'Algebraic coding theory',
     summary: 'Why must the length of a binary doubly-even self-dual code be a multiple of eight? We give an elementary proof using the determinant of an integer Gram matrix. The same argument also explains the weight congruence for vectors in the shadow of a binary self-dual code.',
     tldr: 'One determinant congruence gives elementary proofs of two classical results on binary self-dual codes.',
@@ -171,12 +173,13 @@ export const publications: Publication[] = [
     keyIdea: 'Write a generator matrix in the form [I | A] and view the binary orthogonal matrix A as an integer matrix with entries 0 and 1. Expanding the determinant of its Gram matrix modulo 8 gives a short proof of Janusz’s row-count theorem. Applying that count yields both coding-theoretic congruences.',
     methods: ['Leibniz expansion of the Gram determinant modulo 8', 'Gauss sums', 'Evaluation of the MacWilliams identity at a single point'],
     results: ['The length of every binary Type II code is divisible by 8.', 'For a binary self-dual code of length n, every vector in its shadow has weight congruent to n/2 modulo 4.'],
-    statusNote: 'Accepted for publication in Advances in Mathematics of Communications on 5 December 2026.',
+    statusNote: 'Published online on 9 December 2026. The journal citation is volume 28 (2027), article 101104. DOI 10.3934/amc.2026.101104.',
     topic: 'coding-theory',
     relatedProjects: [],
     tags: ['Type II codes', 'self-dual codes', 'shadows', 'integer determinants'],
     links: {
-      paper: 'https://arxiv.org/abs/2610.30809',
+      doi: 'https://doi.org/10.3934/amc.2026.101104',
+      arxiv: 'https://arxiv.org/abs/2610.30809',
       googleScholar: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=WZRat_4AAAAJ&citation_for_view=WZRat_4AAAAJ:qjMakFHDy7sC',
     },
   },

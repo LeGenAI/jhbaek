@@ -61,6 +61,19 @@ test('CV entry exposes the papers, proofs and reviewer instructions', async ({ p
   await expect(page).toHaveURL(/publications\/solevolve-evolutionary-discovery$/);
 });
 
+test('AMC lists the determinant paper by citation year and links its published version first', async ({ page }) => {
+  await page.goto('/research');
+  const entry = page.getByRole('list', { name: '2027', exact: true }).locator('#publication-type-ii-codes-and-shadow-weights');
+  await expect(entry).toContainText('vol. 28, article 101104 · Published online on 9 December 2026');
+  await entry.getByRole('link').first().click();
+  const sources = page.locator('main > header').getByRole('link');
+  await expect(sources.first()).toHaveAttribute('href', 'https://doi.org/10.3934/amc.2026.101104');
+  await expect(sources.first()).toHaveAttribute('target', '_blank');
+  await expect(page.getByRole('link', { name: 'arXiv preprint' })).toHaveAttribute('href', 'https://arxiv.org/abs/2610.30809');
+  await expect(page.locator('main > header')).toContainText('Published · Algebraic coding theory');
+  await expectPageFits(page);
+});
+
 test('research links distinguish the benchmark and the Lean harness', async ({ page }) => {
   await page.goto('/research');
   await page.getByRole('link', { name: 'EntropyMaLean harness', exact: true }).click();
