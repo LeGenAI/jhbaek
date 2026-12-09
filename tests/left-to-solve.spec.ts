@@ -19,28 +19,31 @@ test('shows the graph cards and refreshes the contributor rank on an open page',
   }));
   await page.goto('/');
   await expect(page.getByText('Outside the top 500', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Collected results (PDF)' })).toHaveAttribute('href', '/papers/left-to-solve/lts_results.pdf');
   await expect(page.getByText('Card 3', { exact: true })).toBeVisible();
   rank = 480;
   await page.clock.fastForward(rankRefreshMs + 1000);
   await expect(page.getByText('Rank #480 of 500', { exact: false })).toBeVisible();
-  await page.getByRole('link', { name: 'Read the four problems' }).click();
-  const section = page.getByRole('region', { name: 'Left to Solve contributions' });
-  await expect(section.getByRole('article')).toHaveCount(4);
-  for (const pageNumber of [2, 6, 10, 15]) {
-    await expect(section.getByRole('link', { name: 'Proof notes, p. ' + pageNumber, exact: true })).toHaveAttribute('href', '/papers/left-to-solve/lts_results.pdf#page=' + pageNumber);
-  }
-  await expect(section.getByRole('link', { name: /Collected results/ })).toHaveAttribute('target', '_blank');
-  await expect(section.getByRole('link', { name: /permutation module/ })).toHaveAttribute('target', '_blank');
-  await expect(section.getByRole('link', { name: /Reconstructing a graph/ })).toHaveAttribute('href', /pull\/198006$/);
-  await expect(section.getByRole('link', { name: /@LeGenAI/ })).toHaveAttribute('href', 'https://lefttosolve.com/a/LeGenAI');
+  await page.getByRole('link', { name: 'Explore all 10 problems' }).click();
+  await expect(page).toHaveURL(/\/research\/left-to-solve$/);
+  const problems = page.getByRole('article');
+  await expect(problems).toHaveCount(10);
+  await expect(page.getByText('Equivariant maps · Merged disproof')).toBeVisible();
+  await expect(page.getByRole('link', { name: /47 pages/ })).toHaveAttribute('href', '/papers/left-to-solve/lts_results.pdf');
+  await expect(page.getByRole('link', { name: /@LeGenAI/ })).toHaveAttribute('href', 'https://lefttosolve.com/a/LeGenAI');
+  const index = page.getByRole('navigation', { name: 'Problem index' });
+  await expect(index.getByRole('link')).toHaveCount(10);
+  await index.getByRole('link', { name: 'Irreducible representations' }).click();
+  await expect(problems.last().getByRole('heading')).toBeInViewport();
+  await expect(problems.last().getByRole('link', { name: /Lean submission/ })).toHaveAttribute('href', /pull\/234547$/);
+  await expect(problems.last().getByRole('link', { name: 'Original question' })).toHaveAttribute('target', '_blank');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('each problem shows its original proof diagram and opens a zoomable view', async ({ page }) => {
   await page.goto('/research#left-to-solve');
-  const problems = page.getByRole('region', { name: 'Left to Solve contributions' }).getByRole('article');
-  const names = ['graph-reconstruction', 'square-zero', 'permutation-module', 'cubic-extension'];
+  await page.locator('#left-to-solve').getByRole('link', { name: 'Explore all 10 problems' }).click();
+  const problems = page.getByRole('article');
+  const names = ['graph-reconstruction', 'permutation-module', 'equivariant-extension', 'fourier-multiplier', 'balanced-partitions', 'free-group-words', 'projective-line', 'markov-tail', 'monad-morphisms', 'irreducible-representation'];
   for (const [index, name] of names.entries()) {
     const figure = problems.nth(index).getByRole('figure');
     const image = figure.getByRole('img');
@@ -54,7 +57,7 @@ test('each problem shows its original proof diagram and opens a zoomable view', 
     await expect(viewer.getByLabel('Zoom level')).toHaveText('2×');
     await viewer.getByRole('button', { name: 'Close' }).click();
     await expect(viewer).toHaveCount(0);
-    await expect(page).toHaveURL(/\/research#left-to-solve$/);
+    await expect(page).toHaveURL(/\/research\/left-to-solve$/);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

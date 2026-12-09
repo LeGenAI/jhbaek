@@ -3,8 +3,7 @@ import { mapPapers, mapConnections } from '@/data/research-map';
 import { ResearchSourceLink } from '@/components/research-source-link';
 import { PaperlaneBadge } from '@/components/paperlane-badge';
 import { ContributorStanding } from '@/components/contributor-rank';
-import { LeftToSolveProblems } from '@/components/left-to-solve-problems';
-import { resultsPdf } from '@/data/left-to-solve';
+import { boardProblems } from '@/data/board-problems';
 import { SiteLink } from '@/components/site-link';
 import { figuresByPaper } from '@/data/paper-figures';
 import { academicProfiles } from '@/data/profiles';
@@ -100,7 +99,7 @@ export default function ResearchPage() {
   return (
     <main className="portfolio-page">
       <h1 className="page-title">Research map</h1>
-      <p className="page-intro">Follow the connections between my papers on codes, mathematical reasoning, and applied AI. The arrows are suggested reading paths. Select one to see the method, mathematical structure, or question the two papers share.</p>
+      <p className="page-intro">Select an arrow to read two papers together. Each path identifies a shared method, mathematical structure, or question and links to the passages or code behind it.</p>
       <ResearchMap papers={mapPapers} connections={mapConnections} />
       <h2 className="section-title mt-10">Selected Research in Formal Verification</h2>
       <nav aria-label="Research sections" className="mt-3 grid grid-cols-2 gap-x-3 sm:flex sm:flex-wrap sm:gap-x-5">
@@ -128,8 +127,8 @@ export default function ResearchPage() {
       </div>
       <section id="left-to-solve" aria-labelledby="lts-heading" className="mt-10 max-w-3xl scroll-mt-24">
         <h2 id="lts-heading" className="section-title">Left to Solve contributions</h2>
-        <LeftToSolveProblems />
-        <a href={resultsPdf} target="_blank" rel="noopener noreferrer" className={textLink}>Collected results on the Left to Solve board (PDF, 24 pages)</a>
+        <p className="mt-3 max-w-prose">From reconstructing a graph to detecting an invariant subspace, each problem has an illustrated proof and a link to the merged Lean submission.</p>
+        <Link href="/research/left-to-solve" className={textLink}>Explore all {boardProblems.length} problems →</Link>
         <ContributorStanding />
       </section>
       <section id="entropymalean" className="mt-10 max-w-2xl scroll-mt-24">

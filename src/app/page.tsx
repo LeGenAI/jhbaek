@@ -1,7 +1,8 @@
 import { ResearchSourceLink } from '@/components/research-source-link';
 import { GraphCards } from '@/components/graph-cards';
 import { ContributorStanding } from '@/components/contributor-rank';
-import { graphProof, resultsPdf } from '@/data/left-to-solve';
+import { boardProblems } from '@/data/board-problems';
+import { graphProof } from '@/data/left-to-solve';
 import { SiteLink } from '@/components/site-link';
 import { Equation } from '@/components/math';
 import type { Metadata } from 'next';
@@ -58,8 +59,7 @@ export default function Home() {
             <p className="page-intro">Can you identify a graph from three pictures, each missing one vertex? Bollobás proved that for almost every large graph, any three such cards suffice. I used Claude Code to formalize this result in Lean.</p>
             <div className="flex flex-wrap gap-x-5">
               <SiteLink href={graphProof} className="source-link">Read the graph proof ↗</SiteLink>
-              <a href={resultsPdf} target="_blank" rel="noopener noreferrer" className="source-link">Collected results (PDF)</a>
-              <Link href="/research#left-to-solve" className="source-link">Read the four problems</Link>
+              <Link href="/research/left-to-solve" className="source-link">Explore all {boardProblems.length} problems →</Link>
             </div>
             <ContributorStanding />
           </div>

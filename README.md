@@ -26,7 +26,7 @@ Open [localhost:3000/research](http://localhost:3000/research). Run `npm run bui
 
 ## Updating the research map
 
-Adding a public paper to `src/data/publications.ts` also adds its node to the research map. In `src/data/research-map.ts`, give it an optional short title and add a directed reading connection when you can explain what both papers share. Each connection has a type and a short rationale. Papers can appear on their own until such a link is identified. Dagre lays out the graph automatically.
+New entries in `src/data/publications.ts` appear under Independent papers by default. To draw a reading path, add the pair to `readings` in `src/data/research-map.ts` with a short title, the specific method, structure or question the papers share, and a source for each end of the arrow. Dagre updates the layout. CI checks the endpoints, source links and acyclicity.
 
 ## Browser tests
 

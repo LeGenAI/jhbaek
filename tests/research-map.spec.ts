@@ -13,6 +13,8 @@ test('reading connections form a DAG over the public catalog', () => {
     expect(ids).toContain(c.to);
     expect(graph.hasEdge(c.from, c.to)).toBe(false);
     expect(c.note.trim()).not.toBe('');
+    expect(c.sources).toHaveLength(2);
+    for (const [, url] of c.sources) expect(url).toMatch(/^https:\/\//);
     graph.setEdge(c.from, c.to);
   }
   expect(graphlib.alg.findCycles(graph)).toEqual([]);
@@ -21,9 +23,12 @@ test('reading connections form a DAG over the public catalog', () => {
 test('a reader can explore an arrow, move a paper, zoom and open both sources', async ({ page }) => {
   await page.goto('/research');
   const map = page.getByRole('region', { name: 'Interactive research map' });
-  await map.getByRole('button', { name: /All papers/ }).click();
+  await map.getByRole('button', { name: /Reading paths/ }).click();
   const cards = map.locator('.react-flow__node');
-  await expect(cards).toHaveCount(mapPapers.length);
+  const linked = new Set(mapConnections.flatMap(c => [c.from, c.to]));
+  await expect(cards).toHaveCount(linked.size);
+  await map.locator('summary').click();
+  await expect(map.locator('details a')).toHaveCount(mapPapers.length - linked.size);
   await expect(map.locator('.react-flow__edge')).toHaveCount(mapConnections.length);
 
   await map.getByRole('button', { name: 'One connection' }).click();
@@ -39,14 +44,14 @@ test('a reader can explore an arrow, move a paper, zoom and open both sources', 
   await page.mouse.up();
   await expect(card).not.toHaveAttribute('style', initial!);
 
-  await map.getByRole('button', { name: /All papers/ }).click();
+  await map.getByRole('button', { name: /Reading paths/ }).click();
   const edge = mapConnections.find(c => c.from === 'eaqecc-evolutionary-discovery' && c.to === 'entanglement-assisted-quantum-singleton-bound')!;
   await map.locator(`.react-flow__edge[data-id="${edge.from}:${edge.to}"]`).focus();
   await page.keyboard.press('Enter');
   await expect(map.getByText(edge.note)).toBeVisible();
   await map.getByRole('button', { name: 'One connection' }).click();
   await expect(cards).toHaveCount(2);
-  await expect(map.locator('.map-reading a')).toHaveCount(2);
+  await expect(map.locator('.map-articles a')).toHaveCount(2);
   const viewport = map.locator('.react-flow__viewport');
   await expect(map.locator('.react-flow__edge-path')).toBeAttached();
   const transform = await viewport.getAttribute('style');
@@ -54,4 +59,17 @@ test('a reader can explore an arrow, move a paper, zoom and open both sources', 
   await expect(viewport).not.toHaveAttribute('style', transform!);
   await map.locator(`.map-reading a[href="/research/publications/${edge.to}"]`).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(mapPapers.find(p => p.slug === edge.to)!.title);
+});
+
+test('the canvas and controls keep the site palette under both system themes', async ({ page }) => {
+  await page.goto('/research');
+  for (const colorScheme of ['dark', 'light'] as const) {
+    await page.emulateMedia({ colorScheme });
+    const flow = page.locator('.map-canvas .react-flow');
+    await expect(flow).toHaveCSS('color-scheme', 'light');
+    await expect(flow).toHaveCSS('background-color', 'rgb(248, 247, 239)');
+    await expect(flow.locator('.react-flow__background')).toHaveCSS('background-color', 'rgb(248, 247, 239)');
+    await expect(flow.getByRole('button', { name: /zoom in/i })).toHaveCSS('background-color', 'rgb(255, 254, 248)');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
 });

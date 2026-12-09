@@ -20,34 +20,41 @@ const entries = {
 type Key = keyof typeof entries;
 export type ConnectionKind = 'Method' | 'Structure' | 'Question';
 
-// Arrows give a reading direction. Each note compares a specific result or method in both papers.
-const readings: [Key, Key, ConnectionKind, string][] = [
-  ['search', 'quantum', 'Method', 'SolEvolve evolves search programs and checks their candidate constructions. In the quantum-code study, finite constructions found by program search led to a family whose algebraic certificate could be checked in Lean.'],
-  ['quantum', 'bound', 'Question', 'The discovery paper asks which code parameters can be attained with shared entanglement. The Singleton paper asks when a proposed inequality actually constrains those parameters and computes how far it can fail.'],
-  ['search', 'problems', 'Method', 'Both evolve candidates and run executable checks. SolEvolve checks a combinatorial witness against constraints. EntropyMaG-1 records a problem’s parents and checks whether its verification program returns the proposed answer.'],
-  ['search', 'symmetry', 'Method', 'SolEvolve saves witnesses for feasible constructions. The length-72 study preserves programs and outputs from searches that exclude proposed symmetries. Together they illustrate what a reader needs to check positive and negative search results.'],
-  ['building', 'determinant', 'Structure', 'The building-up paper studies generator matrices of self-dual codes under extension and reduction. The determinant paper uses a binary generator matrix in systematic form to extract congruences for row weights and code length.'],
-  ['building', 'symmetry', 'Structure', 'Removing two coordinates can recover a parent in a building-up construction. A proposed symmetry at length 72 also forces shorter codes, whose possible extensions can be tested. The reductions have different hypotheses.'],
-  ['determinant', 'symmetry', 'Question', 'The determinant argument explains why a Type II length must be divisible by eight. Length 72 passes that arithmetic test. The symmetry paper narrows the possibilities for an extremal code at that length by excluding automorphisms.'],
-  ['building', 'designs', 'Method', 'Both formalizations use Lean Comparator. In the building-up work the specification fixes the coordinate pairing. In the design work the challenge statements expose five cited theorems and one computational certificate as inputs.'],
-  ['bound', 'designs', 'Method', 'The Singleton formalization identifies where classical MDS lengths enter as literature assumptions. The near-MDS formalization records its cited theorems and finite computation separately. Both make it possible to inspect the boundary of a machine-checked claim.'],
-  ['building', 'quantum', 'Structure', 'Self-duality in the building-up paper is expressed through orthogonality of code generators. In the quantum-code paper the radical measures which vectors are orthogonal to the whole classical code and helps determine the required entanglement.'],
-  ['sudoku', 'designs', 'Structure', 'Both turn a code into an incidence structure. In Sudoku, perfect codes define the regions a solution must fill. In the near-MDS construction, supports of minimum-weight codewords form blocks covering each four-point set equally often.'],
-  ['sudoku', 'symmetry', 'Question', 'For Sudoku, allowed relabelings and board motions determine which solutions count as equivalent. At length 72 the question is which coordinate permutations can preserve one hypothetical code.'],
-  ['designs', 'symmetry', 'Question', 'The near-MDS paper distinguishes two designs by showing that no relabeling identifies them. The length-72 paper asks which relabelings can carry a code back to itself.'],
-  ['retrieval', 'figures', 'Method', 'A regulatory answer can depend on a linked provision outside the retrieved passage. A visual math answer can depend on an axis or spatial relation lost in transcription. Each study changes the evidence passed to the language model and evaluates the resulting answers.'],
-  ['river', 'figures', 'Method', 'The river study compares TimeGPT with SARIMAX and DLinear at different horizons. The visual math study compares the hybrid system with standalone models across MathVision categories. Both use task-specific comparisons to locate where a model helps.'],
-  ['alignment', 'agents', 'Question', 'The alignment study examines cases where a final answer hides important details of the reasoning process. The solver–falsifier study exposes an intermediate step to a critic and measures what that extra scrutiny costs.'],
-  ['figures', 'problems', 'Question', 'The MathVision study asks how a solver handles existing problems whose figures carry information. EntropyMaG-1 approaches evaluation from the other side, constructing new problems and comparing model performance on seeds and descendants.'],
-  ['agents', 'problems', 'Method', 'The falsifier challenges a proposed solution before it is accepted. EntropyMaG-1 checks a generated problem, solution, and answer before release. They apply criticism at different stages of a mathematical evaluation.'],
+// A new publication appears on its own until a pair has a specific, sourced reason to read it together.
+type Reading = {
+  from: Key; to: Key; kind: ConnectionKind; title: string; note: string;
+  sources: [string, string][];
+};
+
+const readings: Reading[] = [
+  {
+    from: 'determinant', to: 'symmetry', kind: 'Structure', title: 'Why length 72 is admissible',
+    note: 'Every binary self-dual [72, 36, 16] code would be doubly even. The determinant paper proves that the length of a doubly-even self-dual code must be divisible by eight. Length 72 meets that necessary condition. The symmetry paper then asks which coordinate permutations could preserve such a code if it exists.',
+    sources: [['Determinant argument in AMC', 'https://doi.org/10.3934/amc.2026.101104'], ['Length-72 paper, introduction', 'https://arxiv.org/html/2612.10610v1#S1']],
+  },
+  {
+    from: 'search', to: 'quantum', kind: 'Method', title: 'Evolving the search program',
+    note: 'SolEvolve evolves programs that propose combinatorial witnesses, then checks the witnesses independently. The EAQECC study uses program evolution to find finite quantum-code constructions. Its extra step is mathematical: a pattern in the search results becomes a family with a Lean-checked algebraic certificate.',
+    sources: [['SolEvolve reproduction', 'https://github.com/LeGenAI/sol_evolve#reviewer-reproduction'], ['EAQECC preprint', 'https://arxiv.org/abs/2610.41183v2']],
+  },
+  {
+    from: 'quantum', to: 'bound', kind: 'Question', title: 'How much shared entanglement does a code need?',
+    note: 'The discovery paper constructs codes with specified distance and entanglement cost. The Singleton paper examines a proposed lower bound on that cost and gives a six-qubit example that beats it. Read them as a construction question followed by a bounds question.',
+    sources: [['EAQECC, Theorem 1', 'https://arxiv.org/abs/2610.41183v2'], ['Singleton bound preprint', 'https://arxiv.org/abs/2611.32126v1']],
+  },
+  {
+    from: 'building', to: 'designs', kind: 'Method', title: 'Checking the exact statement in Lean',
+    note: 'Both projects use Lean Comparator to check a proof against a separately written statement. Listing 9 in the building-up paper fixes the coordinate pairing. The 4-designs archive pins the challenge statements and records the five cited theorems and one computational certificate they assume.',
+    sources: [['Listing 9 specification', 'https://github.com/LeGenAI/intersection-coding-theory-cohomology/blob/9c2c4a2ce24552dd57b69fbb5a7f0c071d120d5b/Formalization/Verification/Comparator/QaryRankBoxedNormalizationChallenge.lean'], ['4-designs proof archive', 'https://github.com/LeGenAI/nmds-four-designs/tree/48a367aa11e45825ef4a25ccb4d7f8613aa8025e']],
+  },
 ];
 
 const shortTitles = new Map<string, string>(Object.values(entries));
 export const mapPapers = [...publications, sudokuCitation].map(({ slug, title, topic, status, summary, year }) => ({
   slug, title, topic, status, summary, year, shortTitle: shortTitles.get(slug) ?? title,
 }));
-export const mapConnections = readings.map(([from, to, kind, note]) => ({
-  from: entries[from][0], to: entries[to][0], kind, note,
+export const mapConnections = readings.map(({ from, to, ...reading }) => ({
+  from: entries[from][0], to: entries[to][0], ...reading,
 }));
 export type MapPaper = typeof mapPapers[number];
 export type MapConnection = typeof mapConnections[number];
