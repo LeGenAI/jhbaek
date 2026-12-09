@@ -69,8 +69,10 @@ test('publication rows expose source badges and omit submission-only records', a
   await expect(page.locator('main')).not.toContainText(/Physical Review A|BMC|AY13069/);
   const privatePath = '/research/publications/mekanet-tiling-enhanced-semisupervised-megakaryocytes';
   await expect(page.locator(`a[href="${privatePath}"]`)).toHaveCount(0);
-  expect(await (await page.request.get('/sitemap.xml')).text()).not.toContain(privatePath);
-  expect((await page.request.get(privatePath)).status()).toBe(404);
+  const sitemap = await page.goto('/sitemap.xml');
+  expect(sitemap?.status()).toBe(200);
+  expect(await sitemap!.text()).not.toContain(privatePath);
+  expect((await page.goto(privatePath))?.status()).toBe(404);
 });
 
 test('AMC lists the determinant paper by citation year and links its published version first', async ({ page }) => {
