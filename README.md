@@ -24,6 +24,10 @@ npm run dev
 
 Open [localhost:3000/research](http://localhost:3000/research). Run `npm run build` for the production build.
 
+## Updating the research map
+
+Adding a public paper to `src/data/publications.ts` also adds its node to the research map. In `src/data/research-map.ts`, give it an optional short title and add a directed reading connection when you can explain what both papers share. Each connection has a type and a short rationale. Papers can appear on their own until such a link is identified. Dagre lays out the graph automatically.
+
 ## Browser tests
 
 Install Chromium with `npx playwright install chromium`. After building, run `npm run test:e2e` to test the local site at phone, tablet, and desktop widths. To test a Railway deployment, set `E2E_BASE_URL=https://jhbaek.deep-fountain.com` when running the same command.

@@ -1,3 +1,5 @@
+import { ResearchMap } from '@/components/research-map';
+import { mapPapers, mapConnections } from '@/data/research-map';
 import { ResearchSourceLink } from '@/components/research-source-link';
 import { PaperlaneBadge } from '@/components/paperlane-badge';
 import { ContributorStanding } from '@/components/contributor-rank';
@@ -97,9 +99,10 @@ export default function ResearchPage() {
 
   return (
     <main className="portfolio-page">
-      <h1 className="page-title max-w-4xl">
-        Selected Research in Formal Verification
-      </h1>
+      <h1 className="page-title">Research map</h1>
+      <p className="page-intro">Follow the connections between my papers on codes, mathematical reasoning, and applied AI. The arrows are suggested reading paths. Select one to see the method, mathematical structure, or question the two papers share.</p>
+      <ResearchMap papers={mapPapers} connections={mapConnections} />
+      <h2 className="section-title mt-10">Selected Research in Formal Verification</h2>
       <nav aria-label="Research sections" className="mt-3 grid grid-cols-2 gap-x-3 sm:flex sm:flex-wrap sm:gap-x-5">
         <Link className={textLink} href={symmetryPaperPath}>Length-72 preprint</Link>
         <Link className={textLink} href="/research/projects/entropymath-entropymag-entropymalean">EntropyMaLean harness</Link>

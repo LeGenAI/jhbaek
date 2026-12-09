@@ -27,5 +27,8 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check research map references and acyclicity
+        run: npm run test:e2e -- tests/research-map.spec.ts --project=desktop --grep 'reading connections form a DAG'
+
       - name: Audit production dependency risk
         run: npm audit --audit-level=high
